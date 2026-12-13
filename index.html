@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ჩემი ციფრული მეგობარი | სსიპ აფხაზეთის N12 საჯარო სკოლა</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #F4F7FB;
+      --bg-card: #FFFFFF;
+      --bg-soft: #EEF3F9;
+      --bg-accent-soft: #FFF4EC;
+      --sidebar-bg: #141B2D;
+      --sidebar-card: #1F2942;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --primary: #EA580C;
+      --primary-hover: #C2410C;
+      --secondary: #0284C7;
+      --success: #15803D;
+      --border: #DCE4EE;
+      --font-scale: 1;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    body.high-contrast {
+      --bg-main: #050814;
+      --bg-card: #0E1629;
+      --bg-soft: #17223B;
+      --bg-accent-soft: #1E1B4B;
+      --sidebar-bg: #03050C;
+      --sidebar-card: #111827;
+      --text-main: #F8FAFC;
+      --text-muted: #CBD5E1;
+      --primary: #FACC15;
+      --primary-hover: #EAB308;
+      --secondary: #38BDF8;
+      --border: #334155;
+      --shadow: 0 0 0 2px #FACC15;
+    }
+
+    body.high-contrast .btn-primary,
+    body.high-contrast .nav-btn.active,
+    body.high-contrast .tab-pill.active,
+    body.high-contrast .a11y-btn.active {
+      color: #050814 !important;
+      font-weight: 800;
+    }
+
+    body.calm-mode * {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      font-family: 'Noto Sans Georgian', system-ui, -apple-system, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      line-height: 1.65;
+    }
+
+    aside.sidebar {
+      width: 290px;
+      background: var(--sidebar-bg);
+      color: #F8FAFC;
+      padding: 1.25rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      flex-shrink: 0;
+      overflow-y: auto;
+    }
+
+    .brand-box {
+      background: var(--sidebar-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .brand-top {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #EA580C, #F97316);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    body.high-contrast .brand-icon {
+      background: #FACC15;
+      color: #050814;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .brand-team {
+      font-size: 0.78rem;
+      color: #FDBA74;
+      font-weight: 700;
+      margin-top: 0.15rem;
+    }
+
+    .school-badge {
+      margin-top: 0.7rem;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #BAE6FD;
+      padding: 0.42rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .nav-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94A3B8;
+      font-weight: 800;
+      padding: 0.55rem 0.75rem 0.25rem;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+
+    .nav-btn {
+      width: 100%;
+      background: transparent;
+      color: #E2E8F0;
+      border: none;
+      padding: 0.68rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .nav-btn:hover {
+      background: var(--sidebar-card);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .nav-tag {
+      font-size: 0.72rem;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .sidebar-foot {
+      margin-top: 1rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.75rem;
+      color: #CBD5E1;
+      line-height: 1.5;
+    }
+
+    .main-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    header.topbar {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.6rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .a11y-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .a11y-btn {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      padding: 0.36rem 0.7rem;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .a11y-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .a11y-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .pill-stat {
+      padding: 0.34rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .st-xp {
+      background: #E0F2FE;
+      color: #0369A1;
+    }
+
+    .st-done {
+      background: #DCFCE7;
+      color: #15803D;
+    }
+
+    .st-streak {
+      background: #FFEDD5;
+      color: #C2410C;
+    }
+
+    .content-container {
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1.6rem 3.5rem;
+    }
+
+    .section-panel {
+      display: none;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    .hero-banner {
+      background: linear-gradient(125deg, #0F172A 0%, #1E293B 55%, #9A3412 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 1.8rem 2rem;
+      margin-bottom: 1.4rem;
+      display: grid;
+      grid-template-columns: 1.5fr 0.85fr;
+      gap: 1.4rem;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    body.high-contrast .hero-banner {
+      background: #0E1629;
+      border: 2px solid #FACC15;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: rgba(251, 146, 60, 0.22);
+      border: 1px solid rgba(253, 186, 116, 0.45);
+      color: #FED7AA;
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero-banner h1 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-banner p {
+      color: #E2E8F0;
+      font-size: 0.96rem;
+    }
+
+    .score-card {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 1.2rem;
+    }
+
+    .prog-bar {
+      height: 11px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.6rem;
+    }
+
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #FACC15, #F97316);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.45rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+
+    .card h2 {
+      font-size: 1.28rem;
+      font-weight: 800;
+      margin-bottom: 0.45rem;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .info-box {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+    }
+
+    .info-box.warm {
+      background: var(--bg-accent-soft);
+      border-color: #FDBA74;
+    }
+
+    body.high-contrast .info-box.warm {
+      background: var(--bg-soft);
+      border-color: #FACC15;
+    }
+
+    .bullet-clean {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 0.5rem;
+    }
+
+    .bullet-clean li {
+      padding-left: 1.25rem;
+      position: relative;
+      font-size: 0.95rem;
+    }
+
+    .bullet-clean li::before {
+      content: "•";
+      color: var(--primary);
+      font-weight: 800;
+      position: absolute;
+      left: 0.2rem;
+    }
+
+    .survey-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.3rem;
+      align-items: center;
+    }
+
+    .donut-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .donut-ring {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: conic-gradient(
+        #0284C7 0% 34.5%,
+        #1D4ED8 34.5% 57.5%,
+        #F97316 57.5% 74.7%,
+        #16A34A 74.7% 88.5%,
+        #FACC15 88.5% 100%
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .donut-hole {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+
+    .legend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.8rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .tab-pill {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      padding: 0.48rem 0.9rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-pill.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .split-ex {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .read-line {
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.45rem;
+      font-size: 1.1rem;
+      line-height: 1.85;
+      cursor: pointer;
+    }
+
+    .read-line:hover {
+      background: var(--bg-soft);
+    }
+
+    .read-line.active-line {
+      background: var(--bg-accent-soft);
+      border-left: 4px solid var(--primary);
+      font-weight: 700;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 2px solid var(--border);
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 0.55rem;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .option-btn.correct {
+      background: #DCFCE7;
+      border-color: #16A34A;
+      color: #14532D;
+    }
+
+    .option-btn.wrong {
+      background: #FEE2E2;
+      border-color: #DC2626;
+      color: #7F1D1D;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.85rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.7rem 1.15rem;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.7rem 1.15rem;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-ghost {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .syl-btn {
+      display: inline-block;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 2px solid var(--border);
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 0.25rem;
+    }
+
+    .syl-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .syl-tray {
+      min-height: 56px;
+      background: var(--bg-card);
+      border: 2px dashed var(--secondary);
+      border-radius: var(--radius-md);
+      padding: 0.7rem 1rem;
+      font-size: 1.12rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      margin: 0.8rem 0;
+    }
+
+    textarea.txt-area {
+      width: 100%;
+      min-height: 115px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.96rem;
+      padding: 0.8rem 1rem;
+      margin: 0.65rem 0 0.8rem;
+    }
+
+    .feedback-box {
+      margin-top: 0.85rem;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.94rem;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.ok {
+      background: #DCFCE7;
+      color: #14532D;
+      border: 1.5px solid #22C55E;
+    }
+
+    .feedback-box.warn {
+      background: #FEF3C7;
+      color: #78350F;
+      border: 1.5px solid #F59E0B;
+    }
+
+    .feedback-box.info {
+      background: #E0F2FE;
+      color: #0C4A6E;
+      border: 1.5px solid #38BDF8;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 0.68rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: var(--bg-soft);
+      font-weight: 800;
+    }
+
+    @media (max-width: 960px) {
+      body {
+        flex-direction: column;
+      }
+      aside.sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+      }
+      .hero-banner,
+      .survey-layout,
+      .split-ex {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar" aria-label="სანავიგაციო მენიუ">
+    <div>
+      <div class="brand-box">
+        <div class="brand-top">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+              <path d="M5 9C5 7.9 5.9 7 7 7H14C15.1 7 16 7.9 16 9V24C16 23.2 15.3 22.5 14.5 22.5H7C5.9 22.5 5 21.6 5 20.5V9Z" fill="#FFFFFF"/>
+              <path d="M27 9C27 7.9 26.1 7 25 7H18C16.9 7 16 7.9 16 9V24C16 23.2 16.7 22.5 17.5 22.5H25C26.1 22.5 27 21.6 27 20.5V9Z" fill="#FFF7ED"/>
+              <circle cx="22.5" cy="14" r="3.2" fill="#38BDF8"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">ჩემი ციფრული მეგობარი</div>
+            <div class="brand-team">გუნდი — ამრა</div>
+          </div>
+        </div>
+        <div class="school-badge">სსიპ აფხაზეთის N12 საჯარო სკოლა</div>
+      </div>
+
+      <div class="nav-label">პროექტი და კვლევა</div>
+      <nav class="nav-list">
+        <button type="button" class="nav-btn active" id="nav-overview" data-panel="overview">
+          <span>📋 პროექტის მიმოხილვა</span>
+        </button>
+        <button type="button" class="nav-btn" id="nav-research" data-panel="research">
+          <span>📊 პრობლემა და გამოკითხვა</span>
+          <span class="nav-tag">87 რესპ.</span>
+        </button>
+        <button type="button" class="nav-btn" id="nav-solution" data-panel="solution">
+          <span>💡 გადაწყვეტა და გავლენა</span>
+        </button>
+      </nav>
+
+      <div class="nav-label">სასწავლო კაბინეტი</div>
+      <nav class="nav-list">
+        <button type="button" class="nav-btn" id="nav-reading" data-panel="reading">
+          <span>📖 ადაპტირებული ტექსტები</span>
+          <span class="nav-tag">4 ტექსტი</span>
+        </button>
+        <button type="button" class="nav-btn" id="nav-grammar" data-panel="grammar">
+          <span>🔤 ინტერაქტიული დავალება</span>
+          <span class="nav-tag">6 სავარჯ.</span>
+        </button>
+        <button type="button" class="nav-btn" id="nav-games" data-panel="games">
+          <span>🧩 თამაშები და კომუნიკაცია</span>
+          <span class="nav-tag">5 აქტ.</span>
+        </button>
+        <button type="button" class="nav-btn" id="nav-teacher" data-panel="teacher">
+          <span>👩‍🏫 მასწავლებლის ჟურნალი</span>
+          <span class="nav-tag">ISP</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="sidebar-foot">
+      <strong>სსიპ აფხაზეთის N12 საჯარო სკოლა</strong><br>
+      მონაწილეები: რომეო ქულავა, გვანცა ქუთელია, ანიკო ეხვაია<br>
+      მენტორ მასწავლებელი: სუსანა მირცხულავა
+    </div>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="a11y-group" aria-label="ვიზუალური და ხმოვანი პარამეტრები">
+        <button type="button" class="a11y-btn" id="btnZoomIn">A+ ვიზუალური გაზრდა</button>
+        <button type="button" class="a11y-btn" id="btnZoomOut">A- შემცირება</button>
+        <button type="button" class="a11y-btn" id="btnContrast">🌓 მაღალი კონტრასტი</button>
+        <button type="button" class="a11y-btn" id="btnCalm">🌿 მშვიდი რეჟიმი</button>
+        <button type="button" class="a11y-btn" id="btnReadSection">🔊 სინქრონული გახმოვანება</button>
+      </div>
+
+      <div class="stats-row">
+        <span class="pill-stat st-streak">🔥 <span id="topStreak">1</span> დღე</span>
+        <span class="pill-stat st-done">✅ <span id="topSolved">0</span> შესრულებული</span>
+        <span class="pill-stat st-xp">⭐ <span id="topXp">0</span> ქულა</span>
+      </div>
+    </header>
+
+    <main class="content-container">
+
+      <!-- 1. OVERVIEW -->
+      <section id="panel-overview" class="section-panel active">
+        <div class="hero-banner">
+          <div>
+            <div class="hero-kicker">სსიპ აფხაზეთის N12 საჯარო სკოლა • გუნდი — ამრა</div>
+            <h1>ჩემი ციფრული მეგობარი</h1>
+            <p>სსსმ მოსწავლეებისთვის განკუთვნილი ციფრული რესურს-კაბინეტი, რომლის მთავარი ღერძია მოლაპარაკე წიგნი.</p>
+            <div class="btn-row">
+              <button type="button" class="btn-primary" id="btnGoReading">📖 მოლაპარაკე წიგნის გახსნა</button>
+              <button type="button" class="btn-secondary" id="btnGoResearch">📊 გამოკითხვის შედეგები</button>
+            </div>
+          </div>
+
+          <div class="score-card">
+            <div style="font-size:0.86rem; color:#CBD5E1;">სასწავლო პროგრესი</div>
+            <div style="font-size:2rem; font-weight:800; color:#FACC15; margin:0.2rem 0;">⭐ <span id="dashXp">0</span> ქულა</div>
+            <div id="dashLevel" style="font-size:0.9rem; font-weight:700;">საწყისი საფეხური</div>
+            <div class="prog-bar">
+              <div class="prog-fill" id="dashFill"></div>
+            </div>
+            <div style="font-size:0.78rem; color:#CBD5E1; margin-top:0.55rem;">პროგრესი ინახება ბრაუზერში</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>👥 პროექტის გუნდი და მენტორი</h3>
+            <p class="muted" style="margin-bottom:0.75rem;">სსიპ აფხაზეთის N12 საჯარო სკოლა • „ჩემი ციფრული მეგობარი“</p>
+            <div class="info-box warm">
+              <p><strong>გუნდი:</strong> ამრა</p>
+              <p><strong>მონაწილეები:</strong> რომეო ქულავა, გვანცა ქუთელია, ანიკო ეხვაია</p>
+              <p><strong>მენტორ მასწავლებელი:</strong> სუსანა მირცხულავა</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>⚙️ როგორ მუშაობს პროდუქტი</h3>
+            <ul class="bullet-clean">
+              <li><strong>სინქრონული გახმოვანება</strong> — ბავშვი ისმენს თითოეულ სიტყვას</li>
+              <li><strong>ვიზუალური გადიდება</strong> — წაკითხული სიტყვა პარალელურად დიდდება ეკრანზე</li>
+              <li><strong>მულტისენსორული სწავლება</strong> — აკავშირებს ბგერასა და ასოს, რაც კითხვის სწავლას ამარტივებს</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. RESEARCH & SURVEY -->
+      <section id="panel-research" class="section-panel">
+        <div class="card">
+          <h2>პრობლემა</h2>
+          <p class="muted" style="font-size:1rem; color:var(--text-main); margin-top:0.4rem;">
+            დაწყებით საფეხურზე სსსმ მოსწავლეების დაბალი მოტივაცია და სწავლის პროცესში ჩართულობის ნაკლებობა, რაც ადაპტირებული რესურსების სიმწირითა და ერთფეროვნებით არის გამოწვეული.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>გამოკითხვის შედეგები</h2>
+          <p class="muted" style="margin-bottom:1.1rem;">სულ გამოკითხულია: <strong>87 ადამიანი (12 საჯარო სკოლა)</strong></p>
+
+          <div class="survey-layout">
+            <div class="donut-wrap">
+              <div class="donut-ring">
+                <div class="donut-hole">
+                  <span style="font-size:1.5rem; color:var(--primary);">87</span>
+                  <span style="font-size:0.75rem; color:var(--text-muted);">12 სკოლა</span>
+                </div>
+              </div>
+              <div style="font-size:0.88rem; font-weight:700;">რესპონდენტთა განაწილება</div>
+            </div>
+
+            <div class="legend-list">
+              <div class="legend-item">
+                <span><span class="dot" style="background:#0284C7;"></span>აფხაზეთის N12 სკოლის მოსწავლე</span>
+                <strong>30 (34.5%)</strong>
+              </div>
+              <div class="legend-item">
+                <span><span class="dot" style="background:#1D4ED8;"></span>მასწავლებელი</span>
+                <strong>20 (23.0%)</strong>
+              </div>
+              <div class="legend-item">
+                <span><span class="dot" style="background:#F97316;"></span>მშობელი</span>
+                <strong>15 (17.2%)</strong>
+              </div>
+              <div class="legend-item">
+                <span><span class="dot" style="background:#16A34A;"></span>სხვა სკოლის ბავშვი</span>
+                <strong>12 (13.8%)</strong>
+              </div>
+              <div class="legend-item">
+                <span><span class="dot" style="background:#FACC15;"></span>სხვა ადამიანი</span>
+                <strong>10 (11.5%)</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SOLUTION & IMPACT -->
+      <section id="panel-solution" class="section-panel">
+        <div class="card">
+          <h2>გადაწყვეტა</h2>
+          <ul class="bullet-clean">
+            <li>ჩვენ ვქმნით სსსმ მოსწავლეებისთვის განკუთვნილ ციფრულ რესურს-კაბინეტს რომლის მთავარი ღერძია მოლაპარაკე წიგნი.</li>
+            <li>კაბინეტი ერთ სივრცეში აერთიანებს:</li>
+            <li><strong>ადაპტირებულ გაკვეთილებს</strong> — სასწავლო მასალის მარტივად ასათვისებლად</li>
+            <li><strong>ინტერაქტიულ დავალებებს</strong> — სწავლის პროცესში აქტიური ჩართულობისთვის</li>
+            <li><strong>ინკლუზიურ თამაშებსა და ემოციურ-საკომუნიკაციო სივრცეს</strong> — მოტივაციის ასამაღლებლად და სოციალური უნარების გასავითარებლად.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>გავლენა</h2>
+          <ul class="bullet-clean">
+            <li>სამიზნე აუდიტორია სამმხრივი ჩართულობაა:</li>
+            <li>სკოლა და ოჯახი ერთად</li>
+            <li><strong>მოსწავლე</strong> — სწავლობს დამოუკიდებლად, ხალისითა და თამაშით</li>
+            <li><strong>მასწავლებელი</strong> — იღებს მზა, ადაპტირებულ რესურსებს გაკვეთილისთვის</li>
+            <li><strong>მშობელი</strong> — უწყვეტად აგრძელებს ბავშვთან მუშაობას სახლში.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. ADAPTED READING -->
+      <section id="panel-reading" class="section-panel">
+        <div class="tabs-bar" id="readTabs">
+          <button type="button" class="tab-pill active" data-ridx="0">1. „ვეფხისტყაოსანი“ — პირველი სტროფი</button>
+          <button type="button" class="tab-pill" data-ridx="1">2. მეგობრობა და დახმარება</button>
+          <button type="button" class="tab-pill" data-ridx="2">3. სიმშვიდე და სწორი ნაბიჯი</button>
+          <button type="button" class="tab-pill" data-ridx="3">4. აფხაზეთის N12 სკოლის ერთობა</button>
+        </div>
+
+        <div class="split-ex">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.8rem;">
+              <span class="muted" style="font-weight:700;">დააჭირე სტრიქონს მოსასმენად და გასადიდებლად</span>
+              <button type="button" class="btn-ghost" id="btnReadAll">🔊 მთლიანი ტექსტი</button>
+            </div>
+            <h2 id="readTitle"></h2>
+            <div id="readLinesWrap"></div>
+            <div id="readHintBox" class="feedback-box info"></div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem; font-size:0.86rem; font-weight:800; color:var(--primary);">
+              <span id="readQCount">კითხვა 1 / 2</span>
+              <span>+25 ქულა</span>
+            </div>
+            <h3 id="readQuestionTitle" style="font-size:1.12rem; margin-bottom:0.9rem;"></h3>
+            <div id="readOptionsWrap"></div>
+            <div class="btn-row">
+              <button type="button" class="btn-ghost" id="btnReadHint">💡 მინიშნება</button>
+              <button type="button" class="btn-secondary" style="flex:1;" id="btnReadNext">შემდეგი კითხვა →</button>
+            </div>
+            <div id="readFb" class="feedback-box"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. INTERACTIVE GRAMMAR TASKS -->
+      <section id="panel-grammar" class="section-panel">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+            <div>
+              <h2>🔤 ინტერაქტიული დავალებები — ბგერა, ასო, მარცვალი და წინადადება</h2>
+              <p class="muted">მულტისენსორული სწავლება: აკავშირებს ბგერასა და ასოს</p>
+            </div>
+            <span class="pill-stat st-xp">სავარჯიშო <span id="gramNum">1</span> / 6</span>
+          </div>
+
+          <div class="tabs-bar" style="margin-top:1rem;" id="gramTabs">
+            <button type="button" class="tab-pill active" data-gidx="0">1. „სკოლა“</button>
+            <button type="button" class="tab-pill" data-gidx="1">2. „მეგობარი“</button>
+            <button type="button" class="tab-pill" data-gidx="2">3. „სიმშვიდე“</button>
+            <button type="button" class="tab-pill" data-gidx="3">4. წინადადება</button>
+            <button type="button" class="tab-pill" data-gidx="4">5. მნიშვნელობა</button>
+            <button type="button" class="tab-pill" data-gidx="5">6. ემოცია</button>
+          </div>
+
+          <div class="info-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <h3 id="gramPromptTitle" style="margin:0;"></h3>
+              <button type="button" class="btn-ghost" id="btnGramVoice">🔊 მოსმენა</button>
+            </div>
+            <p id="gramPromptSub" class="muted" style="margin-top:0.3rem;"></p>
+            <div id="gramStage"></div>
+            <div class="btn-row">
+              <button type="button" class="btn-ghost" id="btnGramReset">↩️ თავიდან</button>
+              <button type="button" class="btn-primary" id="btnGramNext">შემდეგი სავარჯიშო →</button>
+            </div>
+            <div id="gramFb" class="feedback-box"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. INCLUSIVE GAMES & COMMUNICATION -->
+      <section id="panel-games" class="section-panel">
+        <div class="tabs-bar" id="gameTabs">
+          <button type="button" class="tab-pill active" data-lidx="0">1. ლოგიკური რიგი</button>
+          <button type="button" class="tab-pill" data-lidx="1">2. რიცხვითი რიგი</button>
+          <button type="button" class="tab-pill" data-lidx="2">3. ემოციის ამოცნობა</button>
+          <button type="button" class="tab-pill" data-lidx="3">4. ურთიერთდახმარება</button>
+          <button type="button" class="tab-pill" data-lidx="4">5. სიმშვიდის სუნთქვა</button>
+        </div>
+
+        <div class="card">
+          <h2 id="gameTitle"></h2>
+          <p id="gameDesc" class="muted"></p>
+          <div id="gameStage" style="margin-top:0.85rem;"></div>
+          <div id="gameFb" class="feedback-box"></div>
+        </div>
+
+        <div class="card">
+          <h3>💬 ემოციურ-საკომუნიკაციო სივრცე (სკოლა და ოჯახი ერთად)</h3>
+          <p class="muted" style="margin-bottom:0.75rem;">დააჭირე ფრაზას მოსასმენად ან დაწერე მოკლე ჩანაწერი</p>
+          <div class="btn-row" style="margin-top:0; margin-bottom:0.75rem;">
+            <button type="button" class="syl-btn" data-phrase="გამარჯობა! შეგიძლია დამეხმარო?">🙋 „გამარჯობა! შეგიძლია დამეხმარო?“</button>
+            <button type="button" class="syl-btn" data-phrase="მჭირდება ცოტა შესვენება და მშვიდად სუნთქვა.">🌿 „მჭირდება შესვენება.“</button>
+            <button type="button" class="syl-btn" data-phrase="გმადლობ მხარდაჭერისთვის!">💙 „გმადლობ მხარდაჭერისთვის!“</button>
+          </div>
+          <textarea id="commText" class="txt-area" placeholder="ჩაწერე შენი წინადადება ან შეტყობინება..."></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn-primary" id="btnSaveComm">💾 შენახვა (+20 ქულა)</button>
+            <button type="button" class="btn-ghost" id="btnSpeakComm">🔊 წაკითხვა</button>
+          </div>
+          <div id="commFb" class="feedback-box"></div>
+        </div>
+      </section>
+
+      <!-- 7. TEACHER & FAMILY JOURNAL -->
+      <section id="panel-teacher" class="section-panel">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+            <div>
+              <h2>👩‍🏫 მასწავლებლისა და მშობლის ჩართულობის ჟურნალი</h2>
+              <p class="muted">სკოლა და ოჯახი ერთად • მზა ადაპტირებული რესურსების მონიტორინგი</p>
+            </div>
+            <button type="button" class="btn-ghost" style="border-color:#DC2626; color:#DC2626;" id="btnResetAll">🗑️ მონაცემების გასუფთავება</button>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:1.15rem;">
+            <div class="info-box">
+              <div class="muted">სულ ქულა</div>
+              <div style="font-size:1.8rem; font-weight:800; color:var(--primary);">⭐ <span id="tXp">0</span></div>
+            </div>
+            <div class="info-box">
+              <div class="muted">შესრულებული დავალება</div>
+              <div style="font-size:1.8rem; font-weight:800; color:var(--secondary);"><span id="tDone">0</span></div>
+            </div>
+            <div class="info-box">
+              <div class="muted">სამიზნე ჩართულობა</div>
+              <div style="font-size:1rem; font-weight:800; color:var(--success); margin-top:0.35rem;">მოსწავლე • მასწავლებელი • მშობელი</div>
+            </div>
+          </div>
+
+          <label for="ispNoteArea" style="font-weight:800; font-size:0.95rem;">📝 ინდივიდუალური რეკომენდაცია (სკოლა / სახლი):</label>
+          <textarea id="ispNoteArea" class="txt-area" placeholder="ჩაწერეთ რეკომენდაციები მასწავლებლისა ან მშობლისთვის..."></textarea>
+          <button type="button" class="btn-secondary" id="btnSaveIspNote">💾 ჩანაწერის შენახვა</button>
+          <div id="ispFb" class="feedback-box"></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>დრო</th>
+                  <th>მოდული</th>
+                  <th>აქტივობა</th>
+                  <th>შედეგი</th>
+                </tr>
+              </thead>
+              <tbody id="logBody">
+                <tr>
+                  <td colspan="4" style="text-align:center; color:var(--text-muted);">ჯერჯერობით აქტივობები არ დაფიქსირებულა.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'amra_digital_friend_n12_v1';
+      const defaultState = {
+        xp: 0,
+        solved: 0,
+        streak: 1,
+        scale: 1,
+        highContrast: false,
+        calmMode: false,
+        ispNote: '',
+        logs: []
+      };
+
+      let state = Object.assign({}, defaultState);
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        state = Object.assign({}, defaultState, raw);
+      } catch (e) {}
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        updateHud();
+        renderLogs();
+      }
+
+      function addScore(pts, mod, act) {
+        state.xp += pts;
+        state.solved += 1;
+        const timeStr = new Date().toLocaleTimeString('ka-GE', { hour: '2-digit', minute: '2-digit' });
+        state.logs.unshift({ time: timeStr, mod: mod, act: act, res: `+${pts} ქულა` });
+        if (state.logs.length > 25) state.logs.pop();
+        saveState();
+      }
+
+      function updateHud() {
+        document.getElementById('topXp').innerText = state.xp;
+        document.getElementById('topSolved').innerText = state.solved;
+        document.getElementById('topStreak').innerText = state.streak;
+        document.getElementById('dashXp').innerText = state.xp;
+        document.getElementById('tXp').innerText = state.xp;
+        document.getElementById('tDone').innerText = state.solved;
+
+        const pct = Math.min(100, Math.round((state.xp / 250) * 100));
+        document.getElementById('dashFill').style.width = pct + '%';
+
+        let lvl = 'საწყისი საფეხური';
+        if (state.xp >= 200) lvl = 'უმაღლესი შედეგი • ციფრული მეგობრის ლიდერი';
+        else if (state.xp >= 100) lvl = 'წინსვლის საფეხური • აქტიური მოსწავლე';
+        else if (state.xp >= 50) lvl = 'აქტიური საფეხური • თავდაჯერებული ნაბიჯები';
+        document.getElementById('dashLevel').innerText = lvl;
+      }
+
+      function renderLogs() {
+        const tbody = document.getElementById('logBody');
+        if (!state.logs || state.logs.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">ჯერჯერობით აქტივობები არ დაფიქსირებულა.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = state.logs.map(item => `
+          <tr>
+            <td>${item.time}</td>
+            <td><strong>${item.mod}</strong></td>
+            <td>${item.act}</td>
+            <td style="color:#15803D; font-weight:800;">${item.res}</td>
+          </tr>
+        `).join('');
+      }
+
+      function applyModes() {
+        document.documentElement.style.setProperty('--font-scale', state.scale);
+        document.body.classList.toggle('high-contrast', !!state.highContrast);
+        document.body.classList.toggle('calm-mode', !!state.calmMode);
+        document.getElementById('btnContrast').classList.toggle('active', !!state.highContrast);
+        document.getElementById('btnCalm').classList.toggle('active', !!state.calmMode);
+      }
+
+      function speak(text) {
+        if (!('speechSynthesis' in window) || !text) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'ka-GE';
+          utter.rate = 0.9;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {}
+      }
+
+      function openPanel(panelName) {
+        document.querySelectorAll('.section-panel').forEach(sec => sec.classList.remove('active'));
+        const el = document.getElementById('panel-' + panelName);
+        if (el) el.classList.add('active');
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-panel') === panelName);
+        });
+      }
+
+      // Reading lessons
+      const lessons = [
+        {
+          title: '„ვეფხისტყაოსანი“ — პირველი სტროფი',
+          lines: [
+            'რომელმან შექმნა სამყარო ძალითა მით ძლიერითა,',
+            'ზეგარდმო არსნი სულთა ყვნა ზეით მონაბერითა:',
+            'ჩვენ, კაცთა, მოგვცა ქვეყანა, გვაქვს უთვალავი ფერითა,',
+            'მისგან არს ყოვლი ხელმწიფე სახითა მისი მქონითა.'
+          ],
+          questions: [
+            {
+              q: 'ვინ შექმნა სამყარო პირველი სტროფის მიხედვით?',
+              lineIdx: 0,
+              hint: 'დააკვირდი პირველ სტრიქონს.',
+              choices: ['შემოქმედმა ძალითა მით ძლიერითა', 'ზამთრის ქარმა', 'მხოლოდ ერთმა ადამიანმა'],
+              answer: 0
+            },
+            {
+              q: 'რა გვიბოძა შემოქმედმა ჩვენ, ადამიანებს?',
+              lineIdx: 2,
+              hint: 'ნახე მესამე სტრიქონი.',
+              choices: ['მშვენიერი ქვეყანა უთვალავი ფერითა', 'ცარიელი ველი', 'მხოლოდ ღამე'],
+              answer: 0
+            }
+          ]
+        },
+        {
+          title: 'მეგობრობა და დახმარება',
+          lines: [
+            'სკოლაში მეგობრები ერთმანეთს უსმენენ და ეხმარებიან.',
+            'ერთად მუშაობით რთული დავალება უფრო მარტივად სრულდება.',
+            'კეთილი სიტყვა ყველას განწყობას აუმჯობესებს.'
+          ],
+          questions: [
+            {
+              q: 'როგორ სრულდება რთული დავალება უფრო მარტივად?',
+              lineIdx: 1,
+              hint: 'წაიკითხე მეორე სტრიქონი.',
+              choices: ['ერთად მუშაობით', 'გაბრაზებით', 'დავალების გამოტოვებით'],
+              answer: 0
+            }
+          ]
+        },
+        {
+          title: 'სიმშვიდე და სწორი ნაბიჯი',
+          lines: [
+            'როცა ვღელავთ, ღრმა ჩასუნთქვა გვეხმარება სიმშვიდის პოვნაში.',
+            'მშვიდი გონებით უფრო ნათლად ვხედავთ სწორ პასუხს.',
+            'ყოველი მცდელობა წინ გადადგმული ნაბიჯია.'
+          ],
+          questions: [
+            {
+              q: 'რა გვეხმარება სიმშვიდის პოვნაში, როცა ვღელავთ?',
+              lineIdx: 0,
+              hint: 'დააკვირდი პირველ სტრიქონს.',
+              choices: ['ღრმა ჩასუნთქვა', 'სიჩქარე', 'ყვირილი'],
+              answer: 0
+            }
+          ]
+        },
+        {
+          title: 'აფხაზეთის N12 სკოლის ერთობა',
+          lines: [
+            'აფხაზეთის N12 საჯარო სკოლაში თითოეული მოსწავლე მნიშვნელოვანია.',
+            'მოსწავლე, მასწავლებელი და მშობელი ერთად უჭერენ მხარს სწავლას.',
+            'ცოდნა, ზრუნვა და მეგობრობა ჩვენი ძალაა.'
+          ],
+          questions: [
+            {
+              q: 'ვინ უჭერს მხარს სწავლას ტექსტის მიხედვით?',
+              lineIdx: 1,
+              hint: 'წაიკითხე მეორე სტრიქონი.',
+              choices: ['მოსწავლე, მასწავლებელი და მშობელი', 'მხოლოდ ერთი ადამიანი', 'არავინ'],
+              answer: 0
+            }
+          ]
+        }
+      ];
+
+      let rIdx = 0;
+      let qIdx = 0;
+      let rDone = false;
+
+      function renderReading() {
+        const les = lessons[rIdx];
+        const q = les.questions[qIdx % les.questions.length];
+        rDone = false;
+
+        document.getElementById('readTitle').innerText = les.title;
+        document.getElementById('readQCount').innerText = `კითხვა ${(qIdx % les.questions.length) + 1} / ${les.questions.length}`;
+        document.getElementById('readQuestionTitle').innerText = q.q;
+        document.getElementById('readHintBox').className = 'feedback-box info';
+        document.getElementById('readFb').className = 'feedback-box';
+
+        const wrap = document.getElementById('readLinesWrap');
+        wrap.innerHTML = '';
+        les.lines.forEach((line, i) => {
+          const div = document.createElement('div');
+          div.className = 'read-line' + (i === q.lineIdx ? ' active-line' : '');
+          div.innerText = `${i + 1}. ${line}`;
+          div.addEventListener('click', () => {
+            speak(line);
+            state.scale = Math.min(1.3, +(state.scale + 0.05).toFixed(2));
+            applyModes();
+            saveState();
+          });
+          wrap.appendChild(div);
+        });
+
+        const optsWrap = document.getElementById('readOptionsWrap');
+        optsWrap.innerHTML = '';
+        q.choices.forEach((ch, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          btn.innerText = ch;
+          btn.addEventListener('click', () => {
+            if (rDone) return;
+            const fb = document.getElementById('readFb');
+            if (idx === q.answer) {
+              rDone = true;
+              btn.classList.add('correct');
+              fb.className = 'feedback-box show ok';
+              fb.innerText = '✅ სწორია! ყოჩაღ (+25 ქულა).';
+              speak('სწორია! ყოჩაღ!');
+              addScore(25, 'მოლაპარაკე წიგნი', les.title);
+            } else {
+              btn.classList.add('wrong');
+              fb.className = 'feedback-box show warn';
+              fb.innerText = '💡 დააკვირდი ტექსტს ან გამოიყენე „მინიშნება“.';
+            }
+          });
+          optsWrap.appendChild(btn);
+        });
+      }
+
+      // Grammar tasks
+      const gramTasks = [
+        {
+          mode: 'syl',
+          title: 'ააწყვე სიტყვა „სკოლა“ მარცვლებით',
+          sub: 'დააჭირე მარცვლებს: სკო + ლა',
+          target: 'სკოლა',
+          parts: ['სკო', 'ლა'],
+          pool: ['ლა', 'მზე', 'სკო']
+        },
+        {
+          mode: 'syl',
+          title: 'ააწყვე სიტყვა „მეგობარი“',
+          sub: 'მარცვლები: მე - გო - ბა - რი',
+          target: 'მეგობარი',
+          parts: ['მე', 'გო', 'ბა', 'რი'],
+          pool: ['ბა', 'მე', 'რი', 'გო']
+        },
+        {
+          mode: 'syl',
+          title: 'ააწყვე სიტყვა „სიმშვიდე“',
+          sub: 'მარცვლები: სიმ - შვი - დე',
+          target: 'სიმშვიდე',
+          parts: ['სიმ', 'შვი', 'დე'],
+          pool: ['დე', 'სიმ', 'შვი']
+        },
+        {
+          mode: 'mcq',
+          title: 'რომელი წინადადებაა გამართული?',
+          sub: 'აირჩიე სწორად შედგენილი წინადადება',
+          choices: ['ჩვენ გვიყვარს ჩვენი სკოლა.', 'სკოლა ჩვენი გვიყვარს', 'გვიყვარს სკოლა?'],
+          answer: 0
+        },
+        {
+          mode: 'mcq',
+          title: 'რას ნიშნავს სიტყვა „მზრუნველობა“?',
+          sub: 'დაუკავშირე ყოველდღიურ დახმარებასა და ყურადღებას',
+          choices: ['ყურადღებას, დახმარებასა და ზრუნვას', 'სიჩქარეს', 'სიცივეს'],
+          answer: 0
+        },
+        {
+          mode: 'mcq',
+          title: 'რომელი სიტყვა გამოხატავს სიხარულს?',
+          sub: 'აირჩიე სწორი ვარიანტი',
+          choices: ['სიხარული', 'ბრაზი', 'შიში'],
+          answer: 0
+        }
+      ];
+
+      let gIdx = 0;
+      let gPicked = [];
+      let gDone = false;
+
+      function renderGrammar() {
+        const task = gramTasks[gIdx];
+        gPicked = [];
+        gDone = false;
+        document.getElementById('gramNum').innerText = gIdx + 1;
+        document.getElementById('gramPromptTitle').innerText = task.title;
+        document.getElementById('gramPromptSub').innerText = task.sub;
+        document.getElementById('gramFb').className = 'feedback-box';
+
+        const stage = document.getElementById('gramStage');
+        stage.innerHTML = '';
+
+        if (task.mode === 'syl') {
+          const tray = document.createElement('div');
+          tray.className = 'syl-tray';
+          tray.innerText = 'არჩეული მარცვლები გამოჩნდება აქ...';
+          stage.appendChild(tray);
+
+          const bank = document.createElement('div');
+          task.pool.forEach(p => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'syl-btn';
+            b.innerText = p;
+            b.addEventListener('click', () => {
+              if (gDone || gPicked.length >= task.parts.length || b.disabled) return;
+              gPicked.push(p);
+              b.disabled = true;
+              b.style.opacity = '0.45';
+              tray.innerText = gPicked.join(' - ');
+              speak(p);
+
+              if (gPicked.length === task.parts.length) {
+                const word = gPicked.join('');
+                const fb = document.getElementById('gramFb');
+                if (word === task.target) {
+                  gDone = true;
+                  fb.className = 'feedback-box show ok';
+                  fb.innerText = `🎉 ბრავო! ააწყვე „${task.target}“ (+20 ქულა).`;
+                  speak('ბრავო! ' + task.target);
+                  addScore(20, 'ინტერაქტიული დავალება', task.title);
+                } else {
+                  fb.className = 'feedback-box show warn';
+                  fb.innerText = `💡 გამოვიდა „${word}“. დააჭირე „თავიდან“ ღილაკს.`;
+                }
+              }
+            });
+            bank.appendChild(b);
+          });
+          stage.appendChild(bank);
+        } else {
+          task.choices.forEach((ch, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'option-btn';
+            btn.innerText = ch;
+            btn.addEventListener('click', () => {
+              if (gDone) return;
+              const fb = document.getElementById('gramFb');
+              if (idx === task.answer) {
+                gDone = true;
+                btn.classList.add('correct');
+                fb.className = 'feedback-box show ok';
+                fb.innerText = '✅ სწორი პასუხია (+20 ქულა)!';
+                speak('სწორი პასუხია!');
+                addScore(20, 'ინტერაქტიული დავალება', task.title);
+              } else {
+                btn.classList.add('wrong');
+                fb.className = 'feedback-box show warn';
+                fb.innerText = '💡 კიდევ სცადე სხვა ვარიანტი.';
+              }
+            });
+            stage.appendChild(btn);
+          });
+        }
+      }
+
+      // Inclusive games
+      const gameTasks = [
+        {
+          title: '1. ლოგიკური რიგი',
+          desc: 'გააგრძელე თანმიმდევრობა: წითელი წრე, ლურჯი კვადრატი, წითელი წრე, ...',
+          choices: ['ლურჯი კვადრატი', 'მწვანე სამკუთხედი', 'ყვითელი ვარსკვლავი'],
+          answer: 0,
+          pts: 20
+        },
+        {
+          title: '2. რიცხვითი რიგი',
+          desc: 'რამდენი იქნება შემდეგი რიცხვი: 2, 4, 6, ...?',
+          choices: ['8', '5', '10'],
+          answer: 0,
+          pts: 20
+        },
+        {
+          title: '3. ემოციის ამოცნობა',
+          desc: 'მოსწავლემ წარმატებით დაასრულა დავალება და შეაქეს. რას გრძნობს იგი?',
+          choices: ['😄 სიხარულსა და თავდაჯერებას', '😢 მოწყენილობას', '😠 ბრაზს'],
+          answer: 0,
+          pts: 20
+        },
+        {
+          title: '4. ურთიერთდახმარება',
+          desc: 'კლასელს დაუვარდა წიგნები. რა არის სწორი ქცევა?',
+          choices: ['დაეხმარო წიგნების აკრეფაში', 'დატოვო და წახვიდე', 'დასცინო'],
+          answer: 0,
+          pts: 20
+        },
+        {
+          title: '5. სიმშვიდის სუნთქვა (+15 ქულა)',
+          desc: 'დააჭირე ღილაკს და შეასრულე მშვიდი სუნთქვის სავარჯიშო.',
+          breath: true,
+          pts: 15
+        }
+      ];
+
+      let lIdx = 0;
+      let lDone = false;
+
+      function renderGame() {
+        const g = gameTasks[lIdx];
+        lDone = false;
+        document.getElementById('gameTitle').innerText = g.title;
+        document.getElementById('gameDesc').innerText = g.desc;
+        document.getElementById('gameFb').className = 'feedback-box';
+
+        const stage = document.getElementById('gameStage');
+        stage.innerHTML = '';
+
+        if (g.breath) {
+          stage.innerHTML = `
+            <div class="info-box" style="text-align:center;">
+              <div id="breathLabel" style="font-size:1.2rem; font-weight:800; color:var(--secondary); margin-bottom:0.85rem;">მზად ვარ სუნთქვისთვის</div>
+              <button type="button" class="btn-primary" id="btnBreathGo">🌬️ სიმშვიდის სავარჯიშოს დაწყება</button>
+            </div>
+          `;
+          document.getElementById('btnBreathGo').addEventListener('click', () => {
+            const lbl = document.getElementById('breathLabel');
+            lbl.innerText = 'ჩაისუნთქე ნელა... (1 - 2 - 3)';
+            speak('ჩაისუნთქე ნელა');
+            setTimeout(() => {
+              lbl.innerText = 'ამოისუნთქე მშვიდად... (1 - 2 - 3)';
+              speak('ამოისუნთქე მშვიდად');
+            }, 1800);
+            setTimeout(() => {
+              lbl.innerText = '🌿 შესანიშნავია! თავს მშვიდად გრძნობ.';
+              if (!lDone) {
+                lDone = true;
+                const fb = document.getElementById('gameFb');
+                fb.className = 'feedback-box show ok';
+                fb.innerText = `✅ სავარჯიშო შესრულდა (+${g.pts} ქულა)!`;
+                addScore(g.pts, 'ინკლუზიური თამაშები', g.title);
+              }
+            }, 3600);
+          });
+          return;
+        }
+
+        g.choices.forEach((ch, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          btn.innerText = ch;
+          btn.addEventListener('click', () => {
+            if (lDone) return;
+            const fb = document.getElementById('gameFb');
+            if (idx === g.answer) {
+              lDone = true;
+              btn.classList.add('correct');
+              fb.className = 'feedback-box show ok';
+              fb.innerText = `🌟 შესანიშნავია! სწორი პასუხია (+${g.pts} ქულა).`;
+              speak('შესანიშნავია!');
+              addScore(g.pts, 'ინკლუზიური თამაშები', g.title);
+            } else {
+              btn.classList.add('wrong');
+              fb.className = 'feedback-box show warn';
+              fb.innerText = '💡 კიდევ ერთხელ დააკვირდი და სცადე.';
+            }
+          });
+          stage.appendChild(btn);
+        });
+      }
+
+      // Bind events
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => openPanel(btn.getAttribute('data-panel')));
+      });
+
+      document.getElementById('btnGoReading').addEventListener('click', () => openPanel('reading'));
+      document.getElementById('btnGoResearch').addEventListener('click', () => openPanel('research'));
+
+      document.getElementById('btnZoomIn').addEventListener('click', () => {
+        state.scale = Math.min(1.4, +(state.scale + 0.1).toFixed(2));
+        applyModes();
+        saveState();
+      });
+
+      document.getElementById('btnZoomOut').addEventListener('click', () => {
+        state.scale = Math.max(0.85, +(state.scale - 0.1).toFixed(2));
+        applyModes();
+        saveState();
+      });
+
+      document.getElementById('btnContrast').addEventListener('click', () => {
+        state.highContrast = !state.highContrast;
+        applyModes();
+        saveState();
+      });
+
+      document.getElementById('btnCalm').addEventListener('click', () => {
+        state.calmMode = !state.calmMode;
+        applyModes();
+        saveState();
+      });
+
+      document.getElementById('btnReadSection').addEventListener('click', () => {
+        const active = document.querySelector('.section-panel.active');
+        if (active) {
+          const h = active.querySelector('h1, h2, h3');
+          speak(h ? h.innerText : '');
+        }
+      });
+
+      document.querySelectorAll('#readTabs .tab-pill').forEach(tab => {
+        tab.addEventListener('click', () => {
+          rIdx = Number(tab.getAttribute('data-ridx'));
+          qIdx = 0;
+          document.querySelectorAll('#readTabs .tab-pill').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          renderReading();
+        });
+      });
+
+      document.getElementById('btnReadAll').addEventListener('click', () => {
+        const les = lessons[rIdx];
+        speak(les.title + '. ' + les.lines.join(' '));
+      });
+
+      document.getElementById('btnReadHint').addEventListener('click', () => {
+        const les = lessons[rIdx];
+        const q = les.questions[qIdx % les.questions.length];
+        const hb = document.getElementById('readHintBox');
+        hb.className = 'feedback-box show info';
+        hb.innerText = '💡 ' + q.hint;
+        speak(q.hint);
+      });
+
+      document.getElementById('btnReadNext').addEventListener('click', () => {
+        qIdx += 1;
+        renderReading();
+      });
+
+      document.querySelectorAll('#gramTabs .tab-pill').forEach(tab => {
+        tab.addEventListener('click', () => {
+          gIdx = Number(tab.getAttribute('data-gidx'));
+          document.querySelectorAll('#gramTabs .tab-pill').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          renderGrammar();
+        });
+      });
+
+      document.getElementById('btnGramVoice').addEventListener('click', () => {
+        speak(document.getElementById('gramPromptTitle').innerText);
+      });
+
+      document.getElementById('btnGramReset').addEventListener('click', renderGrammar);
+
+      document.getElementById('btnGramNext').addEventListener('click', () => {
+        gIdx = (gIdx + 1) % gramTasks.length;
+        document.querySelectorAll('#gramTabs .tab-pill').forEach((t, i) => {
+          t.classList.toggle('active', i === gIdx);
+        });
+        renderGrammar();
+      });
+
+      document.querySelectorAll('#gameTabs .tab-pill').forEach(tab => {
+        tab.addEventListener('click', () => {
+          lIdx = Number(tab.getAttribute('data-lidx'));
+          document.querySelectorAll('#gameTabs .tab-pill').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          renderGame();
+        });
+      });
+
+      document.querySelectorAll('[data-phrase]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const phrase = btn.getAttribute('data-phrase');
+          speak(phrase);
+          const ta = document.getElementById('commText');
+          ta.value = (ta.value ? ta.value + ' ' : '') + phrase;
+        });
+      });
+
+      document.getElementById('btnSaveComm').addEventListener('click', () => {
+        const val = document.getElementById('commText').value.trim();
+        const fb = document.getElementById('commFb');
+        if (!val) {
+          fb.className = 'feedback-box show warn';
+          fb.innerText = '✍️ გთხოვ, ჩაწერო ტექსტი შენახვამდე.';
+          return;
+        }
+        fb.className = 'feedback-box show ok';
+        fb.innerText = '✅ ჩანაწერი შენახულია (+20 ქულა)!';
+        addScore(20, 'ემოციურ-საკომუნიკაციო სივრცე', 'ჩანაწერი');
+      });
+
+      document.getElementById('btnSpeakComm').addEventListener('click', () => {
+        speak(document.getElementById('commText').value);
+      });
+
+      document.getElementById('btnSaveIspNote').addEventListener('click', () => {
+        state.ispNote = document.getElementById('ispNoteArea').value;
+        saveState();
+        const fb = document.getElementById('ispFb');
+        fb.className = 'feedback-box show ok';
+        fb.innerText = '✅ რეკომენდაცია წარმატებით შეინახა.';
+      });
+
+      document.getElementById('btnResetAll').addEventListener('click', () => {
+        state = Object.assign({}, defaultState);
+        document.getElementById('ispNoteArea').value = '';
+        saveState();
+        applyModes();
+      });
+
+      // Initialize
+      applyModes();
+      updateHud();
+      renderLogs();
+      renderReading();
+      renderGrammar();
+      renderGame();
+      document.getElementById('ispNoteArea').value = state.ispNote || '';
+    })();
+  </script>
+</body>
+</html>
