@@ -48,7 +48,9 @@
     body.high-contrast .btn-primary,
     body.high-contrast .nav-btn.active,
     body.high-contrast .tab-pill.active,
-    body.high-contrast .a11y-btn.active {
+    body.high-contrast .a11y-btn.active,
+    body.high-contrast .role-chip.active,
+    body.high-contrast .auth-tab.active {
       color: #050814 !important;
       font-weight: 800;
     }
@@ -77,11 +79,165 @@
       line-height: 1.65;
     }
 
+    body.auth-locked {
+      overflow: hidden;
+    }
+
+    /* Mandatory Registration & Login Overlay */
+    #authOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(30, 41, 59, 0.96));
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+      overflow-y: auto;
+    }
+
+    #authOverlay.hidden {
+      display: none;
+    }
+
+    .auth-modal {
+      width: 100%;
+      max-width: 680px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .auth-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 1.1rem;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .auth-tab {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 2px solid var(--border);
+      padding: 0.68rem 1rem;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .role-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.55rem;
+      margin-top: 0.35rem;
+    }
+
+    .role-chip {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 2px solid var(--border);
+      padding: 0.58rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .role-chip.active {
+      background: var(--secondary);
+      color: #FFFFFF;
+      border-color: var(--secondary);
+    }
+
+    .demo-box {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid #FDBA74;
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      margin-top: 1.1rem;
+    }
+
+    body.high-contrast .demo-box {
+      background: var(--bg-soft);
+      border-color: #FACC15;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.5rem;
+      margin-top: 0.55rem;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .form-group {
+      margin-bottom: 0.8rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-bottom: 0.32rem;
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      padding: 0.68rem 0.85rem;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    textarea.txt-area:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Sidebar */
     aside.sidebar {
-      width: 290px;
+      width: 295px;
       background: var(--sidebar-bg);
       color: #F8FAFC;
-      padding: 1.25rem 0.95rem;
+      padding: 1.2rem 0.9rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -96,19 +252,19 @@
       background: var(--sidebar-card);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 14px;
-      padding: 0.95rem;
-      margin-bottom: 1rem;
+      padding: 0.9rem;
+      margin-bottom: 0.85rem;
     }
 
     .brand-top {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.7rem;
     }
 
     .brand-icon {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 12px;
       background: linear-gradient(135deg, #EA580C, #F97316);
       color: #FFFFFF;
@@ -124,7 +280,7 @@
     }
 
     .brand-title {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
       line-height: 1.25;
     }
@@ -137,15 +293,57 @@
     }
 
     .school-badge {
-      margin-top: 0.7rem;
+      margin-top: 0.65rem;
       background: rgba(56, 189, 248, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.35);
       color: #BAE6FD;
-      padding: 0.42rem 0.65rem;
+      padding: 0.38rem 0.6rem;
       border-radius: 8px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-align: center;
+    }
+
+    .user-card-side {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 0.75rem 0.85rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .user-name-side {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.25;
+    }
+
+    .user-role-side {
+      font-size: 0.74rem;
+      color: #7DD3FC;
+      font-weight: 700;
+    }
+
+    .btn-logout-mini {
+      background: rgba(239, 68, 68, 0.2);
+      color: #FECACA;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-logout-mini:hover {
+      background: rgba(239, 68, 68, 0.35);
     }
 
     .nav-label {
@@ -154,13 +352,13 @@
       letter-spacing: 0.06em;
       color: #94A3B8;
       font-weight: 800;
-      padding: 0.55rem 0.75rem 0.25rem;
+      padding: 0.5rem 0.7rem 0.2rem;
     }
 
     .nav-list {
       display: flex;
       flex-direction: column;
-      gap: 0.28rem;
+      gap: 0.25rem;
     }
 
     .nav-btn {
@@ -168,14 +366,15 @@
       background: transparent;
       color: #E2E8F0;
       border: none;
-      padding: 0.68rem 0.85rem;
+      padding: 0.64rem 0.8rem;
       border-radius: var(--radius-sm);
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 0.4rem;
       cursor: pointer;
       text-align: left;
     }
@@ -191,22 +390,24 @@
     }
 
     .nav-tag {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       background: rgba(255, 255, 255, 0.14);
       padding: 0.1rem 0.45rem;
       border-radius: 999px;
       font-weight: 700;
+      flex-shrink: 0;
     }
 
     .sidebar-foot {
       margin-top: 1rem;
       padding-top: 0.8rem;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: #CBD5E1;
       line-height: 1.5;
     }
 
+    /* Main Layout */
     .main-wrap {
       flex: 1;
       display: flex;
@@ -217,12 +418,12 @@
     header.topbar {
       background: var(--bg-card);
       border-bottom: 1px solid var(--border);
-      padding: 0.75rem 1.6rem;
+      padding: 0.7rem 1.5rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.7rem;
       position: sticky;
       top: 0;
       z-index: 50;
@@ -232,17 +433,17 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
     }
 
     .a11y-btn {
       background: var(--bg-soft);
       color: var(--text-main);
       border: 1.5px solid var(--border);
-      padding: 0.36rem 0.7rem;
+      padding: 0.34rem 0.65rem;
       border-radius: var(--radius-sm);
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -261,14 +462,20 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.5rem;
     }
 
     .pill-stat {
-      padding: 0.34rem 0.78rem;
+      padding: 0.32rem 0.72rem;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
+    }
+
+    .st-user {
+      background: #F1F5F9;
+      color: #0F172A;
+      border: 1px solid var(--border);
     }
 
     .st-xp {
@@ -290,7 +497,7 @@
       max-width: 1320px;
       width: 100%;
       margin: 0 auto;
-      padding: 1.5rem 1.6rem 3.5rem;
+      padding: 1.45rem 1.5rem 3.5rem;
     }
 
     .section-panel {
@@ -305,11 +512,11 @@
       background: linear-gradient(125deg, #0F172A 0%, #1E293B 55%, #9A3412 100%);
       color: #FFFFFF;
       border-radius: var(--radius-lg);
-      padding: 1.8rem 2rem;
-      margin-bottom: 1.4rem;
+      padding: 1.75rem 1.95rem;
+      margin-bottom: 1.35rem;
       display: grid;
       grid-template-columns: 1.5fr 0.85fr;
-      gap: 1.4rem;
+      gap: 1.35rem;
       align-items: center;
       box-shadow: var(--shadow);
     }
@@ -324,30 +531,30 @@
       background: rgba(251, 146, 60, 0.22);
       border: 1px solid rgba(253, 186, 116, 0.45);
       color: #FED7AA;
-      padding: 0.28rem 0.78rem;
+      padding: 0.26rem 0.75rem;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.6rem;
     }
 
     .hero-banner h1 {
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       font-weight: 800;
       line-height: 1.3;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
     }
 
     .hero-banner p {
       color: #E2E8F0;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
     }
 
     .score-card {
       background: rgba(255, 255, 255, 0.09);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 14px;
-      padding: 1.2rem;
+      padding: 1.15rem;
     }
 
     .prog-bar {
@@ -355,7 +562,7 @@
       background: rgba(255, 255, 255, 0.16);
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 0.6rem;
+      margin-top: 0.55rem;
     }
 
     .prog-fill {
@@ -370,45 +577,45 @@
       background: var(--bg-card);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 1.45rem;
+      padding: 1.4rem;
       box-shadow: var(--shadow);
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.2rem;
     }
 
     .card h2 {
-      font-size: 1.28rem;
-      font-weight: 800;
-      margin-bottom: 0.45rem;
-    }
-
-    .card h3 {
-      font-size: 1.1rem;
+      font-size: 1.25rem;
       font-weight: 800;
       margin-bottom: 0.4rem;
     }
 
+    .card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+
     .muted {
       color: var(--text-muted);
-      font-size: 0.93rem;
+      font-size: 0.92rem;
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.2rem;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 1.15rem;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.2rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.05rem;
     }
 
     .info-box {
       background: var(--bg-soft);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 1.15rem;
+      padding: 1.1rem;
     }
 
     .info-box.warm {
@@ -425,14 +632,14 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
-      margin-top: 0.5rem;
+      gap: 0.5rem;
+      margin-top: 0.45rem;
     }
 
     .bullet-clean li {
-      padding-left: 1.25rem;
+      padding-left: 1.2rem;
       position: relative;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
     .bullet-clean li::before {
@@ -445,8 +652,8 @@
 
     .survey-layout {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 1.3rem;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.25rem;
       align-items: center;
     }
 
@@ -458,13 +665,13 @@
       background: var(--bg-soft);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 1.25rem;
+      padding: 1.2rem;
       text-align: center;
     }
 
     .donut-ring {
-      width: 190px;
-      height: 190px;
+      width: 186px;
+      height: 186px;
       border-radius: 50%;
       background: conic-gradient(
         #0284C7 0% 34.5%,
@@ -476,12 +683,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.8rem;
     }
 
     .donut-hole {
-      width: 112px;
-      height: 112px;
+      width: 110px;
+      height: 110px;
       border-radius: 50%;
       background: var(--bg-card);
       display: flex;
@@ -494,7 +701,7 @@
     .legend-list {
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.5rem;
     }
 
     .legend-item {
@@ -504,8 +711,8 @@
       background: var(--bg-soft);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 0.55rem 0.8rem;
-      font-size: 0.9rem;
+      padding: 0.52rem 0.78rem;
+      font-size: 0.88rem;
       font-weight: 600;
     }
 
@@ -514,25 +721,25 @@
       height: 12px;
       border-radius: 50%;
       display: inline-block;
-      margin-right: 0.55rem;
+      margin-right: 0.5rem;
       flex-shrink: 0;
     }
 
     .tabs-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.1rem;
+      gap: 0.45rem;
+      margin-bottom: 1.05rem;
     }
 
     .tab-pill {
       background: var(--bg-card);
       color: var(--text-main);
       border: 1.5px solid var(--border);
-      padding: 0.48rem 0.9rem;
+      padding: 0.46rem 0.85rem;
       border-radius: 999px;
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -546,15 +753,15 @@
     .split-ex {
       display: grid;
       grid-template-columns: 1.2fr 1fr;
-      gap: 1.25rem;
+      gap: 1.2rem;
       align-items: start;
     }
 
     .read-line {
-      padding: 0.45rem 0.75rem;
+      padding: 0.45rem 0.72rem;
       border-radius: var(--radius-sm);
       margin-bottom: 0.45rem;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       line-height: 1.85;
       cursor: pointer;
     }
@@ -575,13 +782,13 @@
       background: var(--bg-soft);
       color: var(--text-main);
       border: 2px solid var(--border);
-      padding: 0.8rem 1rem;
+      padding: 0.78rem 0.95rem;
       border-radius: var(--radius-md);
       font-family: inherit;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.5rem;
     }
 
     .option-btn:hover {
@@ -603,18 +810,18 @@
     .btn-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-top: 0.85rem;
+      gap: 0.55rem;
+      margin-top: 0.8rem;
     }
 
     .btn-primary {
       background: var(--primary);
       color: #FFFFFF;
       border: none;
-      padding: 0.7rem 1.15rem;
+      padding: 0.68rem 1.1rem;
       border-radius: var(--radius-md);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -627,10 +834,10 @@
       background: var(--secondary);
       color: #FFFFFF;
       border: none;
-      padding: 0.7rem 1.15rem;
+      padding: 0.68rem 1.1rem;
       border-radius: var(--radius-md);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -639,10 +846,10 @@
       background: var(--bg-soft);
       color: var(--text-main);
       border: 1.5px solid var(--border);
-      padding: 0.65rem 1rem;
+      padding: 0.62rem 0.95rem;
       border-radius: var(--radius-md);
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -652,13 +859,13 @@
       background: var(--bg-card);
       color: var(--text-main);
       border: 2px solid var(--border);
-      padding: 0.5rem 0.9rem;
+      padding: 0.48rem 0.85rem;
       border-radius: 10px;
       font-family: inherit;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
-      margin: 0.25rem;
+      margin: 0.22rem;
     }
 
     .syl-btn:hover {
@@ -666,37 +873,37 @@
     }
 
     .syl-tray {
-      min-height: 56px;
+      min-height: 54px;
       background: var(--bg-card);
       border: 2px dashed var(--secondary);
       border-radius: var(--radius-md);
-      padding: 0.7rem 1rem;
-      font-size: 1.12rem;
+      padding: 0.68rem 0.95rem;
+      font-size: 1.08rem;
       font-weight: 800;
       display: flex;
       align-items: center;
-      margin: 0.8rem 0;
+      margin: 0.75rem 0;
     }
 
     textarea.txt-area {
       width: 100%;
-      min-height: 115px;
+      min-height: 105px;
       border: 2px solid var(--border);
       border-radius: var(--radius-md);
       background: var(--bg-soft);
       color: var(--text-main);
       font-family: inherit;
-      font-size: 0.96rem;
-      padding: 0.8rem 1rem;
-      margin: 0.65rem 0 0.8rem;
+      font-size: 0.95rem;
+      padding: 0.75rem 0.95rem;
+      margin: 0.55rem 0 0.7rem;
     }
 
     .feedback-box {
-      margin-top: 0.85rem;
-      padding: 0.8rem 1rem;
+      margin-top: 0.8rem;
+      padding: 0.75rem 0.95rem;
       border-radius: var(--radius-md);
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       display: none;
     }
 
@@ -724,17 +931,17 @@
 
     .table-wrap {
       overflow-x: auto;
-      margin-top: 1rem;
+      margin-top: 0.9rem;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     th, td {
-      padding: 0.68rem 0.85rem;
+      padding: 0.62rem 0.8rem;
       border-bottom: 1px solid var(--border);
       text-align: left;
     }
@@ -742,6 +949,118 @@
     th {
       background: var(--bg-soft);
       font-weight: 800;
+    }
+
+    /* Parent Comments */
+    .comment-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .comment-card {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.1rem;
+    }
+
+    .comment-card.seen-card {
+      border-left: 5px solid var(--success);
+    }
+
+    .comment-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .badge-chip {
+      display: inline-block;
+      padding: 0.16rem 0.58rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      margin-left: 0.3rem;
+    }
+
+    .chip-role {
+      background: #FFEDD5;
+      color: #C2410C;
+    }
+
+    .chip-cat {
+      background: #E0F2FE;
+      color: #0369A1;
+    }
+
+    .chip-seen {
+      background: #DCFCE7;
+      color: #15803D;
+    }
+
+    .reply-box {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.8rem;
+      margin-top: 0.55rem;
+      font-size: 0.88rem;
+    }
+
+    .reply-editor {
+      display: none;
+      margin-top: 0.55rem;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .reply-editor.open {
+      display: flex;
+    }
+
+    /* 24h Progress Bar Chart */
+    .chart-24h {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 0.45rem;
+      align-items: end;
+      height: 170px;
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 0.75rem 0.65rem;
+      margin-top: 0.8rem;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+    }
+
+    .bar-fill-24h {
+      width: 100%;
+      max-width: 34px;
+      min-height: 4px;
+      background: linear-gradient(180deg, #38BDF8, #0284C7);
+      border-radius: 6px 6px 0 0;
+      transition: height 0.25s ease;
+    }
+
+    .bar-time-lbl {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-top: 0.32rem;
+      white-space: nowrap;
     }
 
     @media (max-width: 960px) {
@@ -758,17 +1077,104 @@
       .split-ex {
         grid-template-columns: 1fr;
       }
+      .role-selector {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
-<body>
+<body class="auth-locked">
 
+  <!-- MANDATORY REGISTRATION & LOGIN GATE -->
+  <div id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="auth-modal">
+      <div class="auth-header">
+        <div>
+          <div style="font-size:0.78rem; font-weight:800; color:var(--primary);">სსიპ აფხაზეთის N12 საჯარო სკოლა • გუნდი — ამრა</div>
+          <h2 id="authModalTitle" style="font-size:1.32rem; font-weight:800; margin-top:0.15rem;">ჩემი ციფრული მეგობარი — რეგისტრაცია და შესვლა</h2>
+        </div>
+        <button type="button" class="btn-ghost" id="btnAuthSpeak">🔊 გახმოვანება</button>
+      </div>
+
+      <p class="muted" style="margin-bottom:0.9rem;">
+        პლატფორმით სარგებლობისთვის საჭიროა რეგისტრაცია ან ანგარიშში შესვლა. თითოეული მომხმარებლის ქულები, კომენტარები და ბოლო 24 საათის აქტივობის დრო ინახება ინდივიდუალურად.
+      </p>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabRegister">📝 რეგისტრაცია</button>
+        <button type="button" class="auth-tab" id="tabLogin">🔑 შესვლა</button>
+      </div>
+
+      <!-- Registration Form -->
+      <form id="registerForm" novalidate>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="regFullName">სახელი და გვარი *</label>
+            <input type="text" id="regFullName" class="form-input" placeholder="მაგ: ნინო ბერიძე" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regSchoolClass">სკოლა / კლასი ან სტატუსი</label>
+            <input type="text" id="regSchoolClass" class="form-input" placeholder="მაგ: აფხაზეთის N12 • II კლასი" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">აირჩიეთ როლი *</label>
+          <div class="role-selector" id="regRoleSelector">
+            <button type="button" class="role-chip active" data-role="მოსწავლე">🎒 მოსწავლე</button>
+            <button type="button" class="role-chip" data-role="მშობელი">👨‍👩‍👧 მშობელი</button>
+            <button type="button" class="role-chip" data-role="მასწავლებელი">👩‍🏫 მასწავლებელი</button>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="regUsername">მომხმარებლის სახელი *</label>
+            <input type="text" id="regUsername" class="form-input" placeholder="მაგ: nino_12" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regPassword">პაროლი (მინ. 4 სიმბოლო) *</label>
+            <input type="password" id="regPassword" class="form-input" placeholder="••••••••" required />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width:100%;">✅ რეგისტრაციის დასრულება და შესვლა</button>
+      </form>
+
+      <!-- Login Form -->
+      <form id="loginForm" style="display:none;" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="loginUsername">მომხმარებლის სახელი *</label>
+          <input type="text" id="loginUsername" class="form-input" placeholder="ჩაწერეთ მომხმარებლის სახელი" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">პაროლი *</label>
+          <input type="password" id="loginPassword" class="form-input" placeholder="ჩაწერეთ პაროლი" required />
+        </div>
+        <button type="submit" class="btn-secondary" style="width:100%;">🔑 ანგარიშში შესვლა</button>
+      </form>
+
+      <div id="authFeedback" class="feedback-box"></div>
+
+      <!-- Quick Demo Login -->
+      <div class="demo-box">
+        <div style="font-size:0.84rem; font-weight:800;">⚡ სწრაფი საცდელი შესვლა (როლის მიხედვით):</div>
+        <div class="demo-grid">
+          <button type="button" class="btn-ghost" data-demo="student">🎒 მოსწავლე (ლუკა)</button>
+          <button type="button" class="btn-ghost" data-demo="parent">👨‍👩‍👧 მშობელი (მარიამი)</button>
+          <button type="button" class="btn-ghost" data-demo="teacher">👩‍🏫 მასწავლებელი (სუსანა)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
   <aside class="sidebar" aria-label="სანავიგაციო მენიუ">
     <div>
       <div class="brand-box">
         <div class="brand-top">
           <div class="brand-icon" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
               <path d="M5 9C5 7.9 5.9 7 7 7H14C15.1 7 16 7.9 16 9V24C16 23.2 15.3 22.5 14.5 22.5H7C5.9 22.5 5 21.6 5 20.5V9Z" fill="#FFFFFF"/>
               <path d="M27 9C27 7.9 26.1 7 25 7H18C16.9 7 16 7.9 16 9V24C16 23.2 16.7 22.5 17.5 22.5H25C26.1 22.5 27 21.6 27 20.5V9Z" fill="#FFF7ED"/>
               <circle cx="22.5" cy="14" r="3.2" fill="#38BDF8"/>
@@ -782,10 +1188,22 @@
         <div class="school-badge">სსიპ აფხაზეთის N12 საჯარო სკოლა</div>
       </div>
 
-      <div class="nav-label">პროექტი და კვლევა</div>
+      <div class="user-card-side">
+        <div>
+          <div class="user-name-side" id="sideUserName">სტუმარი</div>
+          <div class="user-role-side" id="sideUserRole">ავტორიზაცია საჭიროა</div>
+        </div>
+        <button type="button" class="btn-logout-mini" id="btnSideLogout">გამოსვლა</button>
+      </div>
+
+      <div class="nav-label">პროექტი და სტატისტიკა</div>
       <nav class="nav-list">
         <button type="button" class="nav-btn active" id="nav-overview" data-panel="overview">
           <span>📋 პროექტის მიმოხილვა</span>
+        </button>
+        <button type="button" class="nav-btn" id="nav-progress" data-panel="progress">
+          <span>📈 პროგრესის დაფა (24 სთ)</span>
+          <span class="nav-tag" id="navTime24h">0 წმ</span>
         </button>
         <button type="button" class="nav-btn" id="nav-research" data-panel="research">
           <span>📊 პრობლემა და გამოკითხვა</span>
@@ -810,6 +1228,10 @@
           <span>🧩 თამაშები და კომუნიკაცია</span>
           <span class="nav-tag">5 აქტ.</span>
         </button>
+        <button type="button" class="nav-btn" id="nav-parent-comment" data-panel="parent-comment">
+          <span>👨‍👩‍👧 მშობლის კომენტარი</span>
+          <span class="nav-tag" id="navCommentsBadge">0</span>
+        </button>
         <button type="button" class="nav-btn" id="nav-teacher" data-panel="teacher">
           <span>👩‍🏫 მასწავლებლის ჟურნალი</span>
           <span class="nav-tag">ISP</span>
@@ -824,6 +1246,7 @@
     </div>
   </aside>
 
+  <!-- MAIN CONTENT -->
   <div class="main-wrap">
     <header class="topbar">
       <div class="a11y-group" aria-label="ვიზუალური და ხმოვანი პარამეტრები">
@@ -835,9 +1258,11 @@
       </div>
 
       <div class="stats-row">
-        <span class="pill-stat st-streak">🔥 <span id="topStreak">1</span> დღე</span>
+        <span class="pill-stat st-user">👤 <span id="topUserLabel">სტუმარი</span></span>
+        <span class="pill-stat st-streak">⏱️ 24 სთ: <span id="topTime24h">0 წმ</span></span>
         <span class="pill-stat st-done">✅ <span id="topSolved">0</span> შესრულებული</span>
         <span class="pill-stat st-xp">⭐ <span id="topXp">0</span> ქულა</span>
+        <button type="button" class="a11y-btn" id="btnTopLogout">🚪 გამოსვლა</button>
       </div>
     </header>
 
@@ -852,18 +1277,19 @@
             <p>სსსმ მოსწავლეებისთვის განკუთვნილი ციფრული რესურს-კაბინეტი, რომლის მთავარი ღერძია მოლაპარაკე წიგნი.</p>
             <div class="btn-row">
               <button type="button" class="btn-primary" id="btnGoReading">📖 მოლაპარაკე წიგნის გახსნა</button>
-              <button type="button" class="btn-secondary" id="btnGoResearch">📊 გამოკითხვის შედეგები</button>
+              <button type="button" class="btn-secondary" id="btnGoProgress24h">📈 პროგრესის დაფა (24 სთ)</button>
+              <button type="button" class="btn-ghost" id="btnGoParentCommentFromHero">👨‍👩‍👧 მშობლის კომენტარი</button>
             </div>
           </div>
 
           <div class="score-card">
-            <div style="font-size:0.86rem; color:#CBD5E1;">სასწავლო პროგრესი</div>
+            <div style="font-size:0.85rem; color:#CBD5E1;">სასწავლო პროგრესი • <span id="dashUserRole">-</span></div>
             <div style="font-size:2rem; font-weight:800; color:#FACC15; margin:0.2rem 0;">⭐ <span id="dashXp">0</span> ქულა</div>
             <div id="dashLevel" style="font-size:0.9rem; font-weight:700;">საწყისი საფეხური</div>
             <div class="prog-bar">
               <div class="prog-fill" id="dashFill"></div>
             </div>
-            <div style="font-size:0.78rem; color:#CBD5E1; margin-top:0.55rem;">პროგრესი ინახება ბრაუზერში</div>
+            <div style="font-size:0.78rem; color:#CBD5E1; margin-top:0.55rem;">ბოლო 24 სთ გამოყენება: <strong id="dashTime24h">0 წმ</strong></div>
           </div>
         </div>
 
@@ -889,7 +1315,60 @@
         </div>
       </section>
 
-      <!-- 2. RESEARCH & SURVEY -->
+      <!-- 2. PROGRESS DASHBOARD (24 HOURS) -->
+      <section id="panel-progress" class="section-panel">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+            <div>
+              <h2>📈 პროგრესის დაფა (ბოლო 24 საათის სტატისტიკა)</h2>
+              <p class="muted">რეალურ დროში ითვლება საიტზე აქტიური გამოყენების დრო და ბოლო 24 საათის სასწავლო აქტივობა</p>
+            </div>
+            <span class="pill-stat st-streak">⏱️ ბოლო 24 სთ: <span id="prog24TotalBadge">0 წმ</span></span>
+          </div>
+
+          <div class="grid-3">
+            <div class="info-box">
+              <div class="muted">გამოყენების დრო (ბოლო 24 სთ)</div>
+              <div id="prog24DurationBig" style="font-size:1.55rem; font-weight:800; color:var(--primary); margin-top:0.25rem;">0 წმ</div>
+              <div style="font-size:0.78rem; color:var(--text-muted); margin-top:0.2rem;">ახლდება ყოველ წამს</div>
+            </div>
+            <div class="info-box">
+              <div class="muted">დაგროვილი ქულა</div>
+              <div style="font-size:1.55rem; font-weight:800; color:var(--secondary); margin-top:0.25rem;">⭐ <span id="prog24Xp">0</span></div>
+              <div style="font-size:0.78rem; color:var(--text-muted); margin-top:0.2rem;">შესრულებულია: <span id="prog24Solved">0</span> დავალება</div>
+            </div>
+            <div class="info-box">
+              <div class="muted">აქტივობა 24 სთ-ში</div>
+              <div id="prog24EventsCount" style="font-size:1.55rem; font-weight:800; color:var(--success); margin-top:0.25rem;">0</div>
+              <div style="font-size:0.78rem; color:var(--text-muted); margin-top:0.2rem;">დაფიქსირებული სასწავლო მოქმედება</div>
+            </div>
+          </div>
+
+          <div style="margin-top:1.25rem;">
+            <h3>🕒 24-საათიანი გამოყენების დროის განაწილება (2-საათიანი ინტერვალები)</h3>
+            <p class="muted">თითოეული სვეტი აჩვენებს ბოლო 24 საათის შესაბამის 2-საათიან მონაკვეთში გატარებულ დროს</p>
+            <div class="chart-24h" id="chart24hContainer" aria-label="ბოლო 24 საათის გამოყენების დიაგრამა"></div>
+          </div>
+
+          <div style="margin-top:1.3rem;">
+            <h3>📚 მოდულების პროგრესი</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>მოდული</th>
+                    <th>შესრულებული ერთეული</th>
+                    <th>მიღებული ქულა</th>
+                  </tr>
+                </thead>
+                <tbody id="moduleStatsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. RESEARCH & SURVEY -->
       <section id="panel-research" class="section-panel">
         <div class="card">
           <h2>პრობლემა</h2>
@@ -939,7 +1418,7 @@
         </div>
       </section>
 
-      <!-- 3. SOLUTION & IMPACT -->
+      <!-- 4. SOLUTION & IMPACT -->
       <section id="panel-solution" class="section-panel">
         <div class="card">
           <h2>გადაწყვეტა</h2>
@@ -964,7 +1443,7 @@
         </div>
       </section>
 
-      <!-- 4. ADAPTED READING -->
+      <!-- 5. ADAPTED READING -->
       <section id="panel-reading" class="section-panel">
         <div class="tabs-bar" id="readTabs">
           <button type="button" class="tab-pill active" data-ridx="0">1. „ვეფხისტყაოსანი“ — პირველი სტროფი</button>
@@ -989,7 +1468,7 @@
               <span id="readQCount">კითხვა 1 / 2</span>
               <span>+25 ქულა</span>
             </div>
-            <h3 id="readQuestionTitle" style="font-size:1.12rem; margin-bottom:0.9rem;"></h3>
+            <h3 id="readQuestionTitle" style="font-size:1.1rem; margin-bottom:0.85rem;"></h3>
             <div id="readOptionsWrap"></div>
             <div class="btn-row">
               <button type="button" class="btn-ghost" id="btnReadHint">💡 მინიშნება</button>
@@ -1000,7 +1479,7 @@
         </div>
       </section>
 
-      <!-- 5. INTERACTIVE GRAMMAR TASKS -->
+      <!-- 6. INTERACTIVE GRAMMAR -->
       <section id="panel-grammar" class="section-panel">
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
@@ -1036,7 +1515,7 @@
         </div>
       </section>
 
-      <!-- 6. INCLUSIVE GAMES & COMMUNICATION -->
+      <!-- 7. INCLUSIVE GAMES & COMMUNICATION -->
       <section id="panel-games" class="section-panel">
         <div class="tabs-bar" id="gameTabs">
           <button type="button" class="tab-pill active" data-lidx="0">1. ლოგიკური რიგი</button>
@@ -1055,8 +1534,8 @@
 
         <div class="card">
           <h3>💬 ემოციურ-საკომუნიკაციო სივრცე (სკოლა და ოჯახი ერთად)</h3>
-          <p class="muted" style="margin-bottom:0.75rem;">დააჭირე ფრაზას მოსასმენად ან დაწერე მოკლე ჩანაწერი</p>
-          <div class="btn-row" style="margin-top:0; margin-bottom:0.75rem;">
+          <p class="muted" style="margin-bottom:0.7rem;">დააჭირე ფრაზას მოსასმენად ან დაწერე მოკლე ჩანაწერი</p>
+          <div class="btn-row" style="margin-top:0; margin-bottom:0.7rem;" id="phraseBank">
             <button type="button" class="syl-btn" data-phrase="გამარჯობა! შეგიძლია დამეხმარო?">🙋 „გამარჯობა! შეგიძლია დამეხმარო?“</button>
             <button type="button" class="syl-btn" data-phrase="მჭირდება ცოტა შესვენება და მშვიდად სუნთქვა.">🌿 „მჭირდება შესვენება.“</button>
             <button type="button" class="syl-btn" data-phrase="გმადლობ მხარდაჭერისთვის!">💙 „გმადლობ მხარდაჭერისთვის!“</button>
@@ -1070,29 +1549,84 @@
         </div>
       </section>
 
-      <!-- 7. TEACHER & FAMILY JOURNAL -->
+      <!-- 8. PARENT COMMENT PANEL -->
+      <section id="panel-parent-comment" class="section-panel">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.75rem;">
+            <div>
+              <h2>👨‍👩‍👧 მშობლის კომენტარი და უკუკავშირი</h2>
+              <p class="muted">სკოლა და ოჯახი ერთად • გაუზიარეთ მასწავლებელს დაკვირვება ბავშვის სახლში მეცადინეობისა და განწყობის შესახებ</p>
+            </div>
+            <span class="pill-stat st-xp">კომენტარი: <span id="pcTotalBadge">0</span></span>
+          </div>
+
+          <form id="parentCommentForm" novalidate>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="pcParentName">მშობლის სახელი და გვარი *</label>
+                <input type="text" id="pcParentName" class="form-input" placeholder="მაგ: ნინო კვარაცხელია" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pcStudentName">მოსწავლის სახელი *</label>
+                <input type="text" id="pcStudentName" class="form-input" placeholder="მაგ: ლუკა" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="pcCategory">კატეგორია</label>
+              <select id="pcCategory" class="form-select">
+                <option value="სახლში მეცადინეობა">📚 სახლში მეცადინეობა</option>
+                <option value="ემოციური მდგომარეობა">💛 ემოციური მდგომარეობა</option>
+                <option value="წარმატება და პროგრესი">🌟 წარმატება და პროგრესი</option>
+                <option value="კითხვა მასწავლებელს">❓ კითხვა მასწავლებელს</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="pcText">კომენტარი *</label>
+              <textarea id="pcText" class="txt-area" placeholder="დაწერეთ თქვენი კომენტარი, შთაბეჭდილება ან კითხვა..." required></textarea>
+            </div>
+
+            <div class="btn-row" style="margin-top:0.2rem;">
+              <button type="submit" class="btn-primary">💬 კომენტარის გაგზავნა (+15 ქულა)</button>
+              <button type="button" class="btn-ghost" id="btnPcSpeakDraft">🔊 ტექსტის მოსმენა</button>
+            </div>
+            <div id="pcFeedback" class="feedback-box"></div>
+          </form>
+
+          <div style="margin-top:1.35rem;">
+            <h3>📋 შენახული მშობლის კომენტარები</h3>
+            <div id="parentCommentsList" class="comment-feed"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. TEACHER & FAMILY JOURNAL -->
       <section id="panel-teacher" class="section-panel">
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
             <div>
               <h2>👩‍🏫 მასწავლებლისა და მშობლის ჩართულობის ჟურნალი</h2>
-              <p class="muted">სკოლა და ოჯახი ერთად • მზა ადაპტირებული რესურსების მონიტორინგი</p>
+              <p class="muted">ანგარიში: <strong id="tAccountOwner">-</strong> • სკოლა და ოჯახი ერთად</p>
             </div>
-            <button type="button" class="btn-ghost" style="border-color:#DC2626; color:#DC2626;" id="btnResetAll">🗑️ მონაცემების გასუფთავება</button>
+            <div class="btn-row" style="margin-top:0;">
+              <button type="button" class="btn-secondary" id="btnGoParentFromTeacher">👨‍👩‍👧 მშობლის კომენტარები</button>
+              <button type="button" class="btn-ghost" style="border-color:#DC2626; color:#DC2626;" id="btnResetAll">🗑️ მონაცემების გასუფთავება</button>
+            </div>
           </div>
 
-          <div class="grid-3" style="margin-bottom:1.15rem;">
+          <div class="grid-3" style="margin-bottom:1.1rem;">
             <div class="info-box">
               <div class="muted">სულ ქულა</div>
-              <div style="font-size:1.8rem; font-weight:800; color:var(--primary);">⭐ <span id="tXp">0</span></div>
+              <div style="font-size:1.75rem; font-weight:800; color:var(--primary);">⭐ <span id="tXp">0</span></div>
             </div>
             <div class="info-box">
               <div class="muted">შესრულებული დავალება</div>
-              <div style="font-size:1.8rem; font-weight:800; color:var(--secondary);"><span id="tDone">0</span></div>
+              <div style="font-size:1.75rem; font-weight:800; color:var(--secondary);"><span id="tDone">0</span></div>
             </div>
             <div class="info-box">
-              <div class="muted">სამიზნე ჩართულობა</div>
-              <div style="font-size:1rem; font-weight:800; color:var(--success); margin-top:0.35rem;">მოსწავლე • მასწავლებელი • მშობელი</div>
+              <div class="muted">24 სთ გამოყენების დრო</div>
+              <div id="tTime24h" style="font-size:1.45rem; font-weight:800; color:var(--success); margin-top:0.2rem;">0 წმ</div>
             </div>
           </div>
 
@@ -1126,101 +1660,602 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'amra_digital_friend_n12_v1';
-      const defaultState = {
-        xp: 0,
-        solved: 0,
-        streak: 1,
-        scale: 1,
-        highContrast: false,
-        calmMode: false,
-        ispNote: '',
-        logs: []
-      };
+      'use strict';
 
-      let state = Object.assign({}, defaultState);
-      try {
-        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-        state = Object.assign({}, defaultState, raw);
-      } catch (e) {}
+      const STORAGE_KEY = 'amra_digital_friend_v2_state';
+      const DAY_MS = 24 * 60 * 60 * 1000;
 
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {}
-        updateHud();
-        renderLogs();
+      function createEmptyUserData() {
+        return {
+          xp: 0,
+          solved: 0,
+          streak: 1,
+          scale: 1,
+          highContrast: false,
+          calmMode: false,
+          ispNote: '',
+          logs: [],
+          moduleStats: {
+            'მოლაპარაკე წიგნი': { count: 0, xp: 0 },
+            'ინტერაქტიული დავალება': { count: 0, xp: 0 },
+            'ინკლუზიური თამაშები': { count: 0, xp: 0 },
+            'კომუნიკაცია': { count: 0, xp: 0 },
+            'მშობლის კომენტარი': { count: 0, xp: 0 }
+          },
+          // Each entry: { start: ms, end: ms }
+          usageSessions: [],
+          // Each entry: { ts: ms, module: string, label: string, xp: number }
+          activityEvents: []
+        };
       }
 
-      function addScore(pts, mod, act) {
-        state.xp += pts;
-        state.solved += 1;
-        const timeStr = new Date().toLocaleTimeString('ka-GE', { hour: '2-digit', minute: '2-digit' });
-        state.logs.unshift({ time: timeStr, mod: mod, act: act, res: `+${pts} ქულა` });
-        if (state.logs.length > 25) state.logs.pop();
-        saveState();
-      }
-
-      function updateHud() {
-        document.getElementById('topXp').innerText = state.xp;
-        document.getElementById('topSolved').innerText = state.solved;
-        document.getElementById('topStreak').innerText = state.streak;
-        document.getElementById('dashXp').innerText = state.xp;
-        document.getElementById('tXp').innerText = state.xp;
-        document.getElementById('tDone').innerText = state.solved;
-
-        const pct = Math.min(100, Math.round((state.xp / 250) * 100));
-        document.getElementById('dashFill').style.width = pct + '%';
-
-        let lvl = 'საწყისი საფეხური';
-        if (state.xp >= 200) lvl = 'უმაღლესი შედეგი • ციფრული მეგობრის ლიდერი';
-        else if (state.xp >= 100) lvl = 'წინსვლის საფეხური • აქტიური მოსწავლე';
-        else if (state.xp >= 50) lvl = 'აქტიური საფეხური • თავდაჯერებული ნაბიჯები';
-        document.getElementById('dashLevel').innerText = lvl;
-      }
-
-      function renderLogs() {
-        const tbody = document.getElementById('logBody');
-        if (!state.logs || state.logs.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">ჯერჯერობით აქტივობები არ დაფიქსირებულა.</td></tr>';
-          return;
+      const demoUsers = [
+        {
+          username: 'luka_student',
+          password: '123',
+          fullName: 'ლუკა ქულავა',
+          role: 'მოსწავლე',
+          schoolClass: 'აფხაზეთის N12 • II კლასი'
+        },
+        {
+          username: 'mariam_parent',
+          password: '123',
+          fullName: 'მარიამ ქუთელია',
+          role: 'მშობელი',
+          schoolClass: 'აფხაზეთის N12 • მშობელი'
+        },
+        {
+          username: 'susana_teacher',
+          password: '123',
+          fullName: 'სუსანა მირცხულავა',
+          role: 'მასწავლებელი',
+          schoolClass: 'აფხაზეთის N12 • მენტორი'
         }
-        tbody.innerHTML = state.logs.map(item => `
-          <tr>
-            <td>${item.time}</td>
-            <td><strong>${item.mod}</strong></td>
-            <td>${item.act}</td>
-            <td style="color:#15803D; font-weight:800;">${item.res}</td>
-          </tr>
-        `).join('');
+      ];
+
+      function getDefaultDb() {
+        const users = {};
+        const userData = {};
+        demoUsers.forEach((u) => {
+          users[u.username] = {
+            username: u.username,
+            password: u.password,
+            fullName: u.fullName,
+            role: u.role,
+            schoolClass: u.schoolClass
+          };
+          userData[u.username] = createEmptyUserData();
+        });
+
+        const now = Date.now();
+        // Seed initial sample parent comments
+        const parentComments = [
+          {
+            id: 'pc-init-1',
+            parentName: 'მარიამ ქუთელია',
+            studentName: 'ლუკა',
+            category: 'სახლში მეცადინეობა',
+            text: 'სახლში მოლაპარაკე წიგნის გამოყენებით ლუკამ ხალისით წაიკითხა ტექსტი და სწორად ააწყო მარცვლები.',
+            createdAt: now - 3600 * 1000 * 3,
+            seen: false,
+            teacherReply: ''
+          }
+        ];
+
+        return {
+          users: users,
+          userData: userData,
+          parentComments: parentComments,
+          currentUser: null
+        };
+      }
+
+      let db = getDefaultDb();
+
+      function loadDb() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          const fallback = getDefaultDb();
+          db.users = Object.assign({}, fallback.users, parsed.users || {});
+          db.userData = Object.assign({}, fallback.userData, parsed.userData || {});
+          db.parentComments = Array.isArray(parsed.parentComments) ? parsed.parentComments : fallback.parentComments;
+          db.currentUser = (parsed.currentUser && db.users[parsed.currentUser]) ? parsed.currentUser : null;
+
+          Object.keys(db.userData).forEach((uname) => {
+            const base = createEmptyUserData();
+            const cur = db.userData[uname] || {};
+            db.userData[uname] = Object.assign({}, base, cur, {
+              moduleStats: Object.assign({}, base.moduleStats, cur.moduleStats || {}),
+              logs: Array.isArray(cur.logs) ? cur.logs : [],
+              usageSessions: Array.isArray(cur.usageSessions) ? cur.usageSessions : [],
+              activityEvents: Array.isArray(cur.activityEvents) ? cur.activityEvents : []
+            });
+          });
+        } catch (err) {
+          db = getDefaultDb();
+        }
+      }
+
+      function saveDb() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+        } catch (err) {
+          // Ignore storage quota or private mode issues safely
+        }
+      }
+
+      function getActiveUser() {
+        if (!db.currentUser || !db.users[db.currentUser]) return null;
+        return db.users[db.currentUser];
+      }
+
+      function getActiveData() {
+        if (!db.currentUser) return createEmptyUserData();
+        if (!db.userData[db.currentUser]) {
+          db.userData[db.currentUser] = createEmptyUserData();
+        }
+        return db.userData[db.currentUser];
+      }
+
+      // Speech synthesis safe helper
+      function speak(text) {
+        if (!text || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(String(text));
+          utter.lang = 'ka-GE';
+          utter.rate = 0.92;
+          window.speechSynthesis.speak(utter);
+        } catch (err) {
+          // Safe no-op if speech synthesis is blocked
+        }
+      }
+
+      // 24-hour usage tracking
+      let activeSessionStart = null;
+      let lastTickTs = Date.now();
+
+      function startLiveSession() {
+        if (!getActiveUser()) return;
+        const now = Date.now();
+        if (activeSessionStart === null) {
+          activeSessionStart = now;
+          lastTickTs = now;
+        }
+      }
+
+      function flushLiveSession(nowTs) {
+        const user = getActiveUser();
+        if (!user || activeSessionStart === null) return;
+        const now = typeof nowTs === 'number' ? nowTs : Date.now();
+        const delta = Math.max(0, now - activeSessionStart);
+        if (delta >= 250) {
+          const data = getActiveData();
+          // Append or extend last close session
+          const lastSess = data.usageSessions[data.usageSessions.length - 1];
+          if (lastSess && now - lastSess.end <= 5000) {
+            lastSess.end = now;
+          } else {
+            data.usageSessions.push({ start: activeSessionStart, end: now });
+          }
+          // Prune sessions older than 48 hours to keep storage tidy
+          const cutoff48h = now - 2 * DAY_MS;
+          data.usageSessions = data.usageSessions.filter((s) => s.end >= cutoff48h);
+          activeSessionStart = now;
+          saveDb();
+        }
+      }
+
+      function compute24hMs(nowTs) {
+        const now = typeof nowTs === 'number' ? nowTs : Date.now();
+        const windowStart = now - DAY_MS;
+        const data = getActiveData();
+        let total = 0;
+
+        const sessions = data.usageSessions.slice();
+        if (getActiveUser() && activeSessionStart !== null) {
+          sessions.push({ start: activeSessionStart, end: now });
+        }
+
+        sessions.forEach((s) => {
+          const clampedStart = Math.max(s.start, windowStart);
+          const clampedEnd = Math.min(s.end, now);
+          if (clampedEnd > clampedStart) {
+            total += clampedEnd - clampedStart;
+          }
+        });
+
+        return total;
+      }
+
+      function formatDurationKa(ms) {
+        const totalSec = Math.floor(Math.max(0, ms) / 1000);
+        const hours = Math.floor(totalSec / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+
+        if (hours > 0) {
+          return `${hours} სთ ${mins} წთ`;
+        }
+        if (mins > 0) {
+          return `${mins} წთ ${secs} წმ`;
+        }
+        return `${secs} წმ`;
+      }
+
+      function render24hChartAndStats() {
+        const now = Date.now();
+        const windowStart = now - DAY_MS;
+        const ms24h = compute24hMs(now);
+        const formatted24h = formatDurationKa(ms24h);
+        const data = getActiveData();
+
+        const elTop = document.getElementById('topTime24h');
+        const elNav = document.getElementById('navTime24h');
+        const elDash = document.getElementById('dashTime24h');
+        const elProgBadge = document.getElementById('prog24TotalBadge');
+        const elProgBig = document.getElementById('prog24DurationBig');
+        const elProgXp = document.getElementById('prog24Xp');
+        const elProgSolved = document.getElementById('prog24Solved');
+        const elProgEvents = document.getElementById('prog24EventsCount');
+        const elTeacherTime = document.getElementById('tTime24h');
+
+        if (elTop) elTop.textContent = formatted24h;
+        if (elNav) elNav.textContent = formatted24h;
+        if (elDash) elDash.textContent = formatted24h;
+        if (elProgBadge) elProgBadge.textContent = formatted24h;
+        if (elProgBig) elProgBig.textContent = formatted24h;
+        if (elProgXp) elProgXp.textContent = String(data.xp);
+        if (elProgSolved) elProgSolved.textContent = String(data.solved);
+        if (elTeacherTime) elTeacherTime.textContent = formatted24h;
+
+        const recentEvents = data.activityEvents.filter((ev) => ev.ts >= windowStart);
+        if (elProgEvents) elProgEvents.textContent = String(recentEvents.length);
+
+        // 12 buckets of 2 hours each across [now - 24h, now]
+        const bucketMs = DAY_MS / 12;
+        const buckets = new Array(12).fill(0);
+
+        const sessions = data.usageSessions.slice();
+        if (getActiveUser() && activeSessionStart !== null) {
+          sessions.push({ start: activeSessionStart, end: now });
+        }
+
+        for (let i = 0; i < 12; i++) {
+          const bStart = windowStart + i * bucketMs;
+          const bEnd = bStart + bucketMs;
+          let sum = 0;
+          for (let j = 0; j < sessions.length; j++) {
+            const s = sessions[j];
+            const ovStart = Math.max(s.start, bStart);
+            const ovEnd = Math.min(s.end, bEnd);
+            if (ovEnd > ovStart) {
+              sum += ovEnd - ovStart;
+            }
+          }
+          buckets[i] = sum;
+        }
+
+        const maxBucket = Math.max(1000, ...buckets);
+        const chartEl = document.getElementById('chart24hContainer');
+        if (chartEl) {
+          chartEl.innerHTML = '';
+          for (let i = 0; i < 12; i++) {
+            const bStart = new Date(windowStart + i * bucketMs);
+            const hh = String(bStart.getHours()).padStart(2, '0');
+            const pct = Math.max(3, Math.round((buckets[i] / maxBucket) * 100));
+
+            const col = document.createElement('div');
+            col.className = 'bar-col';
+            col.title = `${hh}:00 — ${formatDurationKa(buckets[i])}`;
+
+            const bar = document.createElement('div');
+            bar.className = 'bar-fill-24h';
+            bar.style.height = `${pct}%`;
+
+            const lbl = document.createElement('div');
+            lbl.className = 'bar-time-lbl';
+            lbl.textContent = `${hh}ს`;
+
+            col.appendChild(bar);
+            col.appendChild(lbl);
+            chartEl.appendChild(col);
+          }
+        }
+
+        const statsBody = document.getElementById('moduleStatsBody');
+        if (statsBody) {
+          const entries = Object.entries(data.moduleStats || {});
+          statsBody.innerHTML = entries.map(([modName, st]) => `
+            <tr>
+              <td><strong>${escapeHtml(modName)}</strong></td>
+              <td>${Number(st.count || 0)}</td>
+              <td style="color:#15803D; font-weight:800;">+${Number(st.xp || 0)} ქულა</td>
+            </tr>
+          `).join('');
+        }
+      }
+
+      // Score & activity recording
+      function addScore(pts, moduleName, activityLabel) {
+        if (!getActiveUser()) return;
+        flushLiveSession(Date.now());
+        const data = getActiveData();
+        const numericPts = Number(pts) || 0;
+        data.xp += numericPts;
+        data.solved += 1;
+
+        if (!data.moduleStats[moduleName]) {
+          data.moduleStats[moduleName] = { count: 0, xp: 0 };
+        }
+        data.moduleStats[moduleName].count += 1;
+        data.moduleStats[moduleName].xp += numericPts;
+
+        const now = Date.now();
+        data.activityEvents.push({
+          ts: now - DAY_MS < now ? now : now,
+          module: moduleName,
+          label: activityLabel,
+          xp: numericPts
+        });
+        data.activityEvents = data.activityEvents.filter((ev) => ev.ts >= now - 2 * DAY_MS);
+
+        const timeStr = new Date(now).toLocaleTimeString('ka-GE', { hour: '2-digit', minute: '2-digit' });
+        data.logs.unshift({
+          time: timeStr,
+          mod: moduleName,
+          act: activityLabel,
+          res: `+${numericPts} ქულა`
+        });
+        if (data.logs.length > 30) data.logs.pop();
+
+        saveDb();
+        refreshAllUi();
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
       }
 
       function applyModes() {
-        document.documentElement.style.setProperty('--font-scale', state.scale);
-        document.body.classList.toggle('high-contrast', !!state.highContrast);
-        document.body.classList.toggle('calm-mode', !!state.calmMode);
-        document.getElementById('btnContrast').classList.toggle('active', !!state.highContrast);
-        document.getElementById('btnCalm').classList.toggle('active', !!state.calmMode);
+        const data = getActiveData();
+        document.documentElement.style.setProperty('--font-scale', data.scale || 1);
+        document.body.classList.toggle('high-contrast', !!data.highContrast);
+        document.body.classList.toggle('calm-mode', !!data.calmMode);
+
+        const btnContrast = document.getElementById('btnContrast');
+        const btnCalm = document.getElementById('btnCalm');
+        if (btnContrast) btnContrast.classList.toggle('active', !!data.highContrast);
+        if (btnCalm) btnCalm.classList.toggle('active', !!data.calmMode);
       }
 
-      function speak(text) {
-        if (!('speechSynthesis' in window) || !text) return;
-        try {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(text);
-          utter.lang = 'ka-GE';
-          utter.rate = 0.9;
-          window.speechSynthesis.speak(utter);
-        } catch (e) {}
+      function refreshAllUi() {
+        const user = getActiveUser();
+        const data = getActiveData();
+
+        const sideName = document.getElementById('sideUserName');
+        const sideRole = document.getElementById('sideUserRole');
+        const topUser = document.getElementById('topUserLabel');
+        const dashRole = document.getElementById('dashUserRole');
+        const tOwner = document.getElementById('tAccountOwner');
+        const ispArea = document.getElementById('ispNoteArea');
+
+        if (user) {
+          if (sideName) sideName.textContent = user.fullName;
+          if (sideRole) sideRole.textContent = user.role + (user.schoolClass ? ` • ${user.schoolClass}` : '');
+          if (topUser) topUser.textContent = `${user.fullName} (${user.role})`;
+          if (dashRole) dashRole.textContent = user.role;
+          if (tOwner) tOwner.textContent = `${user.fullName} (${user.role})`;
+          if (ispArea && document.activeElement !== ispArea) {
+            ispArea.value = data.ispNote || '';
+          }
+
+          // Auto-fill parent name when logged in as მშობელი
+          const pcParentInput = document.getElementById('pcParentName');
+          if (pcParentInput && user.role === 'მშობელი' && !pcParentInput.value.trim()) {
+            pcParentInput.value = user.fullName;
+          }
+        } else {
+          if (sideName) sideName.textContent = 'სტუმარი';
+          if (sideRole) sideRole.textContent = 'ავტორიზაცია საჭიროა';
+          if (topUser) topUser.textContent = 'სტუმარი';
+          if (dashRole) dashRole.textContent = '-';
+          if (tOwner) tOwner.textContent = '-';
+        }
+
+        const topXp = document.getElementById('topXp');
+        const topSolved = document.getElementById('topSolved');
+        const dashXp = document.getElementById('dashXp');
+        const dashLevel = document.getElementById('dashLevel');
+        const dashFill = document.getElementById('dashFill');
+        const tXp = document.getElementById('tXp');
+        const tDone = document.getElementById('tDone');
+
+        if (topXp) topXp.textContent = String(data.xp);
+        if (topSolved) topSolved.textContent = String(data.solved);
+        if (dashXp) dashXp.textContent = String(data.xp);
+        if (tXp) tXp.textContent = String(data.xp);
+        if (tDone) tDone.textContent = String(data.solved);
+
+        const pct = Math.min(100, Math.round((data.xp / 250) * 100));
+        if (dashFill) dashFill.style.width = `${pct}%`;
+
+        let lvl = 'საწყისი საფეხური';
+        if (data.xp >= 200) lvl = 'უმაღლესი შედეგი • ციფრული მეგობრის ლიდერი';
+        else if (data.xp >= 100) lvl = 'წინსვლის საფეხური • აქტიური მოსწავლე';
+        else if (data.xp >= 50) lvl = 'აქტიური საფეხური • თავდაჯერებული ნაბიჯები';
+        if (dashLevel) dashLevel.textContent = lvl;
+
+        const logBody = document.getElementById('logBody');
+        if (logBody) {
+          if (!data.logs || data.logs.length === 0) {
+            logBody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">ჯერჯერობით აქტივობები არ დაფიქსირებულა.</td></tr>';
+          } else {
+            logBody.innerHTML = data.logs.map((item) => `
+              <tr>
+                <td>${escapeHtml(item.time)}</td>
+                <td><strong>${escapeHtml(item.mod)}</strong></td>
+                <td>${escapeHtml(item.act)}</td>
+                <td style="color:#15803D; font-weight:800;">${escapeHtml(item.res)}</td>
+              </tr>
+            `).join('');
+          }
+        }
+
+        renderParentComments();
+        render24hChartAndStats();
       }
 
+      // Auth Gate control
+      let regSelectedRole = 'მოსწავლე';
+
+      function setAuthMode(mode) {
+        const isReg = mode === 'register';
+        document.getElementById('tabRegister').classList.toggle('active', isReg);
+        document.getElementById('tabLogin').classList.toggle('active', !isReg);
+        document.getElementById('registerForm').style.display = isReg ? 'block' : 'none';
+        document.getElementById('loginForm').style.display = isReg ? 'none' : 'block';
+        const fb = document.getElementById('authFeedback');
+        if (fb) fb.className = 'feedback-box';
+      }
+
+      function showAuthFeedback(type, msg) {
+        const fb = document.getElementById('authFeedback');
+        if (!fb) return;
+        fb.className = `feedback-box show ${type}`;
+        fb.textContent = msg;
+      }
+
+      function completeLogin(username) {
+        if (!db.users[username]) return;
+        db.currentUser = username;
+        if (!db.userData[username]) {
+          db.userData[username] = createEmptyUserData();
+        }
+        saveDb();
+        document.getElementById('authOverlay').classList.add('hidden');
+        document.body.classList.remove('auth-locked');
+        startLiveSession();
+        applyModes();
+        refreshAllUi();
+      }
+
+      function logoutUser() {
+        flushLiveSession(Date.now());
+        activeSessionStart = null;
+        db.currentUser = null;
+        saveDb();
+        setAuthMode('login');
+        document.getElementById('authOverlay').classList.remove('hidden');
+        document.body.classList.add('auth-locked');
+        refreshAllUi();
+      }
+
+      // Panel navigation
       function openPanel(panelName) {
-        document.querySelectorAll('.section-panel').forEach(sec => sec.classList.remove('active'));
-        const el = document.getElementById('panel-' + panelName);
-        if (el) el.classList.add('active');
+        document.querySelectorAll('.section-panel').forEach((sec) => sec.classList.remove('active'));
+        const target = document.getElementById('panel-' + panelName);
+        if (target) target.classList.add('active');
 
-        document.querySelectorAll('.nav-btn').forEach(btn => {
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
           btn.classList.toggle('active', btn.getAttribute('data-panel') === panelName);
+        });
+
+        if (panelName === 'progress') {
+          flushLiveSession(Date.now());
+          render24hChartAndStats();
+        }
+      }
+
+      // Parent Comments rendering & actions
+      function renderParentComments() {
+        const listEl = document.getElementById('parentCommentsList');
+        const badgeSide = document.getElementById('navCommentsBadge');
+        const badgePanel = document.getElementById('pcTotalBadge');
+        const total = db.parentComments.length;
+
+        if (badgeSide) badgeSide.textContent = String(total);
+        if (badgePanel) badgePanel.textContent = String(total);
+        if (!listEl) return;
+
+        if (total === 0) {
+          listEl.innerHTML = '<div class="info-box muted" style="text-align:center;">ჯერჯერობით მშობლის კომენტარი არ დამატებულა.</div>';
+          return;
+        }
+
+        const activeUser = getActiveUser();
+        const isTeacher = !!(activeUser && activeUser.role === 'მასწავლებელი');
+
+        listEl.innerHTML = '';
+        db.parentComments.forEach((c) => {
+          const card = document.createElement('div');
+          card.className = 'comment-card' + (c.seen ? ' seen-card' : '');
+
+          const dateLabel = c.createdAt
+            ? new Date(c.createdAt).toLocaleString('ka-GE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+            : '';
+
+          card.innerHTML = `
+            <div class="comment-top">
+              <div>
+                <strong>${escapeHtml(c.parentName)}</strong>
+                <span class="badge-chip chip-role">მოსწავლე: ${escapeHtml(c.studentName || '-')}</span>
+                <span class="badge-chip chip-cat">${escapeHtml(c.category)}</span>
+                ${c.seen ? '<span class="badge-chip chip-seen">✓ ნანახია</span>' : ''}
+              </div>
+              <span class="muted" style="font-size:0.78rem;">${escapeHtml(dateLabel)}</span>
+            </div>
+            <div style="font-size:0.95rem; margin:0.35rem 0 0.55rem; white-space:pre-wrap;">${escapeHtml(c.text)}</div>
+            ${c.teacherReply ? `<div class="reply-box"><strong>👩‍🏫 მასწავლებლის პასუხი:</strong> ${escapeHtml(c.teacherReply)}</div>` : ''}
+            <div class="btn-row" style="margin-top:0.5rem;">
+              <button type="button" class="btn-ghost" style="padding:0.35rem 0.72rem; font-size:0.8rem;" data-pc-act="speak">🔊 მოსმენა</button>
+              <button type="button" class="btn-ghost" style="padding:0.35rem 0.72rem; font-size:0.8rem;" data-pc-act="seen">${c.seen ? '✓ ნანახია (გაუქმება)' : '✓ ნანახია'}</button>
+              ${isTeacher ? `<button type="button" class="btn-ghost" style="padding:0.35rem 0.72rem; font-size:0.8rem;" data-pc-act="reply">💬 პასუხი</button>` : ''}
+            </div>
+            <div class="reply-editor">
+              <input type="text" class="form-input" style="flex:1; min-width:190px; padding:0.48rem 0.75rem;" placeholder="ჩაწერეთ პასუხი..." value="${escapeHtml(c.teacherReply || '')}" />
+              <button type="button" class="btn-secondary" style="padding:0.48rem 0.85rem; font-size:0.82rem;" data-pc-act="save-reply">შენახვა</button>
+            </div>
+          `;
+
+          card.querySelector('[data-pc-act="speak"]').addEventListener('click', () => {
+            speak(`${c.parentName}, მოსწავლე ${c.studentName || ''}, ${c.category}. ${c.text}`);
+          });
+
+          card.querySelector('[data-pc-act="seen"]').addEventListener('click', () => {
+            c.seen = !c.seen;
+            saveDb();
+            renderParentComments();
+          });
+
+          const replyBtn = card.querySelector('[data-pc-act="reply"]');
+          const editor = card.querySelector('.reply-editor');
+          if (replyBtn && editor) {
+            replyBtn.addEventListener('click', () => {
+              editor.classList.toggle('open');
+              const inp = editor.querySelector('input');
+              if (inp && editor.classList.contains('open')) inp.focus();
+            });
+          }
+
+          const saveReplyBtn = card.querySelector('[data-pc-act="save-reply"]');
+          if (saveReplyBtn && editor) {
+            saveReplyBtn.addEventListener('click', () => {
+              const inp = editor.querySelector('input');
+              c.teacherReply = inp ? inp.value.trim() : '';
+              if (c.teacherReply) c.seen = true;
+              saveDb();
+              renderParentComments();
+            });
+          }
+
+          listEl.appendChild(card);
         });
       }
 
@@ -1313,9 +2348,9 @@
         const q = les.questions[qIdx % les.questions.length];
         rDone = false;
 
-        document.getElementById('readTitle').innerText = les.title;
-        document.getElementById('readQCount').innerText = `კითხვა ${(qIdx % les.questions.length) + 1} / ${les.questions.length}`;
-        document.getElementById('readQuestionTitle').innerText = q.q;
+        document.getElementById('readTitle').textContent = les.title;
+        document.getElementById('readQCount').textContent = `კითხვა ${(qIdx % les.questions.length) + 1} / ${les.questions.length}`;
+        document.getElementById('readQuestionTitle').textContent = q.q;
         document.getElementById('readHintBox').className = 'feedback-box info';
         document.getElementById('readFb').className = 'feedback-box';
 
@@ -1324,12 +2359,13 @@
         les.lines.forEach((line, i) => {
           const div = document.createElement('div');
           div.className = 'read-line' + (i === q.lineIdx ? ' active-line' : '');
-          div.innerText = `${i + 1}. ${line}`;
+          div.textContent = `${i + 1}. ${line}`;
           div.addEventListener('click', () => {
             speak(line);
-            state.scale = Math.min(1.3, +(state.scale + 0.05).toFixed(2));
+            const data = getActiveData();
+            data.scale = Math.min(1.35, Number(((data.scale || 1) + 0.05).toFixed(2)));
+            saveDb();
             applyModes();
-            saveState();
           });
           wrap.appendChild(div);
         });
@@ -1340,7 +2376,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'option-btn';
-          btn.innerText = ch;
+          btn.textContent = ch;
           btn.addEventListener('click', () => {
             if (rDone) return;
             const fb = document.getElementById('readFb');
@@ -1348,13 +2384,13 @@
               rDone = true;
               btn.classList.add('correct');
               fb.className = 'feedback-box show ok';
-              fb.innerText = '✅ სწორია! ყოჩაღ (+25 ქულა).';
+              fb.textContent = '✅ სწორია! ყოჩაღ (+25 ქულა).';
               speak('სწორია! ყოჩაღ!');
               addScore(25, 'მოლაპარაკე წიგნი', les.title);
             } else {
               btn.classList.add('wrong');
               fb.className = 'feedback-box show warn';
-              fb.innerText = '💡 დააკვირდი ტექსტს ან გამოიყენე „მინიშნება“.';
+              fb.textContent = '💡 დააკვირდი ტექსტს ან გამოიყენე „მინიშნება“.';
             }
           });
           optsWrap.appendChild(btn);
@@ -1418,9 +2454,9 @@
         const task = gramTasks[gIdx];
         gPicked = [];
         gDone = false;
-        document.getElementById('gramNum').innerText = gIdx + 1;
-        document.getElementById('gramPromptTitle').innerText = task.title;
-        document.getElementById('gramPromptSub').innerText = task.sub;
+        document.getElementById('gramNum').textContent = String(gIdx + 1);
+        document.getElementById('gramPromptTitle').textContent = task.title;
+        document.getElementById('gramPromptSub').textContent = task.sub;
         document.getElementById('gramFb').className = 'feedback-box';
 
         const stage = document.getElementById('gramStage');
@@ -1429,21 +2465,21 @@
         if (task.mode === 'syl') {
           const tray = document.createElement('div');
           tray.className = 'syl-tray';
-          tray.innerText = 'არჩეული მარცვლები გამოჩნდება აქ...';
+          tray.textContent = 'არჩეული მარცვლები გამოჩნდება აქ...';
           stage.appendChild(tray);
 
           const bank = document.createElement('div');
-          task.pool.forEach(p => {
+          task.pool.forEach((p) => {
             const b = document.createElement('button');
             b.type = 'button';
             b.className = 'syl-btn';
-            b.innerText = p;
+            b.textContent = p;
             b.addEventListener('click', () => {
               if (gDone || gPicked.length >= task.parts.length || b.disabled) return;
               gPicked.push(p);
               b.disabled = true;
               b.style.opacity = '0.45';
-              tray.innerText = gPicked.join(' - ');
+              tray.textContent = gPicked.join(' - ');
               speak(p);
 
               if (gPicked.length === task.parts.length) {
@@ -1452,12 +2488,12 @@
                 if (word === task.target) {
                   gDone = true;
                   fb.className = 'feedback-box show ok';
-                  fb.innerText = `🎉 ბრავო! ააწყვე „${task.target}“ (+20 ქულა).`;
+                  fb.textContent = `🎉 ბრავო! ააწყვე „${task.target}“ (+20 ქულა).`;
                   speak('ბრავო! ' + task.target);
                   addScore(20, 'ინტერაქტიული დავალება', task.title);
                 } else {
                   fb.className = 'feedback-box show warn';
-                  fb.innerText = `💡 გამოვიდა „${word}“. დააჭირე „თავიდან“ ღილაკს.`;
+                  fb.textContent = `💡 გამოვიდა „${word}“. დააჭირე „თავიდან“ ღილაკს.`;
                 }
               }
             });
@@ -1469,7 +2505,7 @@
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'option-btn';
-            btn.innerText = ch;
+            btn.textContent = ch;
             btn.addEventListener('click', () => {
               if (gDone) return;
               const fb = document.getElementById('gramFb');
@@ -1477,13 +2513,13 @@
                 gDone = true;
                 btn.classList.add('correct');
                 fb.className = 'feedback-box show ok';
-                fb.innerText = '✅ სწორი პასუხია (+20 ქულა)!';
+                fb.textContent = '✅ სწორი პასუხია (+20 ქულა)!';
                 speak('სწორი პასუხია!');
                 addScore(20, 'ინტერაქტიული დავალება', task.title);
               } else {
                 btn.classList.add('wrong');
                 fb.className = 'feedback-box show warn';
-                fb.innerText = '💡 კიდევ სცადე სხვა ვარიანტი.';
+                fb.textContent = '💡 კიდევ სცადე სხვა ვარიანტი.';
               }
             });
             stage.appendChild(btn);
@@ -1535,8 +2571,8 @@
       function renderGame() {
         const g = gameTasks[lIdx];
         lDone = false;
-        document.getElementById('gameTitle').innerText = g.title;
-        document.getElementById('gameDesc').innerText = g.desc;
+        document.getElementById('gameTitle').textContent = g.title;
+        document.getElementById('gameDesc').textContent = g.desc;
         document.getElementById('gameFb').className = 'feedback-box';
 
         const stage = document.getElementById('gameStage');
@@ -1551,19 +2587,21 @@
           `;
           document.getElementById('btnBreathGo').addEventListener('click', () => {
             const lbl = document.getElementById('breathLabel');
-            lbl.innerText = 'ჩაისუნთქე ნელა... (1 - 2 - 3)';
+            lbl.textContent = 'ჩაისუნთქე ნელა... (1 - 2 - 3)';
             speak('ჩაისუნთქე ნელა');
             setTimeout(() => {
-              lbl.innerText = 'ამოისუნთქე მშვიდად... (1 - 2 - 3)';
+              if (!document.getElementById('breathLabel')) return;
+              document.getElementById('breathLabel').textContent = 'ამოისუნთქე მშვიდად... (1 - 2 - 3)';
               speak('ამოისუნთქე მშვიდად');
             }, 1800);
             setTimeout(() => {
-              lbl.innerText = '🌿 შესანიშნავია! თავს მშვიდად გრძნობ.';
+              if (!document.getElementById('breathLabel')) return;
+              document.getElementById('breathLabel').textContent = '🌿 შესანიშნავია! თავს მშვიდად გრძნობ.';
               if (!lDone) {
                 lDone = true;
                 const fb = document.getElementById('gameFb');
                 fb.className = 'feedback-box show ok';
-                fb.innerText = `✅ სავარჯიშო შესრულდა (+${g.pts} ქულა)!`;
+                fb.textContent = `✅ სავარჯიშო შესრულდა (+${g.pts} ქულა)!`;
                 addScore(g.pts, 'ინკლუზიური თამაშები', g.title);
               }
             }, 3600);
@@ -1575,7 +2613,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'option-btn';
-          btn.innerText = ch;
+          btn.textContent = ch;
           btn.addEventListener('click', () => {
             if (lDone) return;
             const fb = document.getElementById('gameFb');
@@ -1583,72 +2621,159 @@
               lDone = true;
               btn.classList.add('correct');
               fb.className = 'feedback-box show ok';
-              fb.innerText = `🌟 შესანიშნავია! სწორი პასუხია (+${g.pts} ქულა).`;
+              fb.textContent = `🌟 შესანიშნავია! სწორი პასუხია (+${g.pts} ქულა).`;
               speak('შესანიშნავია!');
               addScore(g.pts, 'ინკლუზიური თამაშები', g.title);
             } else {
               btn.classList.add('wrong');
               fb.className = 'feedback-box show warn';
-              fb.innerText = '💡 კიდევ ერთხელ დააკვირდი და სცადე.';
+              fb.textContent = '💡 კიდევ ერთხელ დააკვირდი და სცადე.';
             }
           });
           stage.appendChild(btn);
         });
       }
 
-      // Bind events
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.addEventListener('click', () => openPanel(btn.getAttribute('data-panel')));
+      // Event bindings
+      document.getElementById('btnAuthSpeak').addEventListener('click', () => {
+        speak('ჩემი ციფრული მეგობარი. გთხოვთ გაიაროთ რეგისტრაცია ან შეხვიდეთ ანგარიშში.');
+      });
+
+      document.getElementById('tabRegister').addEventListener('click', () => setAuthMode('register'));
+      document.getElementById('tabLogin').addEventListener('click', () => setAuthMode('login'));
+
+      document.getElementById('regRoleSelector').addEventListener('click', (e) => {
+        const chip = e.target.closest('.role-chip');
+        if (!chip) return;
+        regSelectedRole = chip.getAttribute('data-role') || 'მოსწავლე';
+        document.querySelectorAll('#regRoleSelector .role-chip').forEach((c) => {
+          c.classList.toggle('active', c === chip);
+        });
+      });
+
+      document.getElementById('registerForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fullName = document.getElementById('regFullName').value.trim();
+        const schoolClass = document.getElementById('regSchoolClass').value.trim();
+        const username = document.getElementById('regUsername').value.trim();
+        const password = document.getElementById('regPassword').value;
+
+        if (!fullName) {
+          showAuthFeedback('warn', '⚠️ გთხოვთ შეიყვანოთ სახელი და გვარი.');
+          return;
+        }
+        if (!username) {
+          showAuthFeedback('warn', '⚠️ გთხოვთ შეიყვანოთ მომხმარებლის სახელი.');
+          return;
+        }
+        if (!password || password.length < 4) {
+          showAuthFeedback('warn', '⚠️ პაროლი უნდა შედგებოდეს მინიმუმ 4 სიმბოლოსგან.');
+          return;
+        }
+        if (db.users[username]) {
+          showAuthFeedback('warn', '⚠️ ეს მომხმარებლის სახელი უკვე გამოყენებულია. აირჩიეთ სხვა ან შედით ანგარიშში.');
+          return;
+        }
+
+        db.users[username] = {
+          username: username,
+          password: password,
+          fullName: fullName,
+          role: regSelectedRole,
+          schoolClass: schoolClass
+        };
+        db.userData[username] = createEmptyUserData();
+        saveDb();
+        completeLogin(username);
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const username = document.getElementById('loginUsername').value.trim();
+        const password = document.getElementById('loginPassword').value;
+
+        const user = db.users[username];
+        if (!user || user.password !== password) {
+          showAuthFeedback('warn', '⚠️ არასწორი მომხმარებლის სახელი ან პაროლი.');
+          return;
+        }
+        completeLogin(username);
+      });
+
+      document.querySelectorAll('[data-demo]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const type = btn.getAttribute('data-demo');
+          if (type === 'student') completeLogin('luka_student');
+          else if (type === 'parent') completeLogin('mariam_parent');
+          else if (type === 'teacher') completeLogin('susana_teacher');
+        });
+      });
+
+      document.getElementById('btnSideLogout').addEventListener('click', logoutUser);
+      document.getElementById('btnTopLogout').addEventListener('click', logoutUser);
+
+      // Sidebar navigation delegation
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const panel = btn.getAttribute('data-panel');
+          if (panel) openPanel(panel);
+        });
       });
 
       document.getElementById('btnGoReading').addEventListener('click', () => openPanel('reading'));
-      document.getElementById('btnGoResearch').addEventListener('click', () => openPanel('research'));
+      document.getElementById('btnGoProgress24h').addEventListener('click', () => openPanel('progress'));
+      document.getElementById('btnGoParentCommentFromHero').addEventListener('click', () => openPanel('parent-comment'));
+      document.getElementById('btnGoParentFromTeacher').addEventListener('click', () => openPanel('parent-comment'));
 
+      // Accessibility buttons
       document.getElementById('btnZoomIn').addEventListener('click', () => {
-        state.scale = Math.min(1.4, +(state.scale + 0.1).toFixed(2));
+        const data = getActiveData();
+        data.scale = Math.min(1.4, Number(((data.scale || 1) + 0.1).toFixed(2)));
+        saveDb();
         applyModes();
-        saveState();
       });
 
       document.getElementById('btnZoomOut').addEventListener('click', () => {
-        state.scale = Math.max(0.85, +(state.scale - 0.1).toFixed(2));
+        const data = getActiveData();
+        data.scale = Math.max(0.85, Number(((data.scale || 1) - 0.1).toFixed(2)));
+        saveDb();
         applyModes();
-        saveState();
       });
 
       document.getElementById('btnContrast').addEventListener('click', () => {
-        state.highContrast = !state.highContrast;
+        const data = getActiveData();
+        data.highContrast = !data.highContrast;
+        saveDb();
         applyModes();
-        saveState();
       });
 
       document.getElementById('btnCalm').addEventListener('click', () => {
-        state.calmMode = !state.calmMode;
+        const data = getActiveData();
+        data.calmMode = !data.calmMode;
+        saveDb();
         applyModes();
-        saveState();
       });
 
       document.getElementById('btnReadSection').addEventListener('click', () => {
-        const active = document.querySelector('.section-panel.active');
-        if (active) {
-          const h = active.querySelector('h1, h2, h3');
-          speak(h ? h.innerText : '');
-        }
+        const activeSec = document.querySelector('.section-panel.active');
+        if (!activeSec) return;
+        const heading = activeSec.querySelector('h1, h2, h3');
+        speak(heading ? heading.textContent : '');
       });
 
-      document.querySelectorAll('#readTabs .tab-pill').forEach(tab => {
-        tab.addEventListener('click', () => {
-          rIdx = Number(tab.getAttribute('data-ridx'));
-          qIdx = 0;
-          document.querySelectorAll('#readTabs .tab-pill').forEach(t => t.classList.remove('active'));
-          tab.classList.add('active');
-          renderReading();
-        });
+      // Reading controls
+      document.getElementById('readTabs').addEventListener('click', (e) => {
+        const tab = e.target.closest('.tab-pill');
+        if (!tab) return;
+        rIdx = Number(tab.getAttribute('data-ridx')) || 0;
+        qIdx = 0;
+        document.querySelectorAll('#readTabs .tab-pill').forEach((t) => t.classList.toggle('active', t === tab));
+        renderReading();
       });
 
       document.getElementById('btnReadAll').addEventListener('click', () => {
         const les = lessons[rIdx];
-        speak(les.title + '. ' + les.lines.join(' '));
+        speak(`${les.title}. ${les.lines.join(' ')}`);
       });
 
       document.getElementById('btnReadHint').addEventListener('click', () => {
@@ -1656,7 +2781,7 @@
         const q = les.questions[qIdx % les.questions.length];
         const hb = document.getElementById('readHintBox');
         hb.className = 'feedback-box show info';
-        hb.innerText = '💡 ' + q.hint;
+        hb.textContent = `💡 ${q.hint}`;
         speak(q.hint);
       });
 
@@ -1665,87 +2790,177 @@
         renderReading();
       });
 
-      document.querySelectorAll('#gramTabs .tab-pill').forEach(tab => {
-        tab.addEventListener('click', () => {
-          gIdx = Number(tab.getAttribute('data-gidx'));
-          document.querySelectorAll('#gramTabs .tab-pill').forEach(t => t.classList.remove('active'));
-          tab.classList.add('active');
-          renderGrammar();
-        });
+      // Grammar controls
+      document.getElementById('gramTabs').addEventListener('click', (e) => {
+        const tab = e.target.closest('.tab-pill');
+        if (!tab) return;
+        gIdx = Number(tab.getAttribute('data-gidx')) || 0;
+        document.querySelectorAll('#gramTabs .tab-pill').forEach((t) => t.classList.toggle('active', t === tab));
+        renderGrammar();
       });
 
       document.getElementById('btnGramVoice').addEventListener('click', () => {
-        speak(document.getElementById('gramPromptTitle').innerText);
+        speak(document.getElementById('gramPromptTitle').textContent);
       });
 
       document.getElementById('btnGramReset').addEventListener('click', renderGrammar);
 
       document.getElementById('btnGramNext').addEventListener('click', () => {
         gIdx = (gIdx + 1) % gramTasks.length;
-        document.querySelectorAll('#gramTabs .tab-pill').forEach((t, i) => {
-          t.classList.toggle('active', i === gIdx);
-        });
+        document.querySelectorAll('#gramTabs .tab-pill').forEach((t, i) => t.classList.toggle('active', i === gIdx));
         renderGrammar();
       });
 
-      document.querySelectorAll('#gameTabs .tab-pill').forEach(tab => {
-        tab.addEventListener('click', () => {
-          lIdx = Number(tab.getAttribute('data-lidx'));
-          document.querySelectorAll('#gameTabs .tab-pill').forEach(t => t.classList.remove('active'));
-          tab.classList.add('active');
-          renderGame();
-        });
+      // Games & Communication controls
+      document.getElementById('gameTabs').addEventListener('click', (e) => {
+        const tab = e.target.closest('.tab-pill');
+        if (!tab) return;
+        lIdx = Number(tab.getAttribute('data-lidx')) || 0;
+        document.querySelectorAll('#gameTabs .tab-pill').forEach((t) => t.classList.toggle('active', t === tab));
+        renderGame();
       });
 
-      document.querySelectorAll('[data-phrase]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const phrase = btn.getAttribute('data-phrase');
-          speak(phrase);
-          const ta = document.getElementById('commText');
-          ta.value = (ta.value ? ta.value + ' ' : '') + phrase;
-        });
+      document.getElementById('phraseBank').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-phrase]');
+        if (!btn) return;
+        const phrase = btn.getAttribute('data-phrase') || '';
+        speak(phrase);
+        const ta = document.getElementById('commText');
+        ta.value = (ta.value ? ta.value + ' ' : '') + phrase;
       });
 
       document.getElementById('btnSaveComm').addEventListener('click', () => {
-        const val = document.getElementById('commText').value.trim();
+        const ta = document.getElementById('commText');
+        const val = ta.value.trim();
         const fb = document.getElementById('commFb');
         if (!val) {
           fb.className = 'feedback-box show warn';
-          fb.innerText = '✍️ გთხოვ, ჩაწერო ტექსტი შენახვამდე.';
+          fb.textContent = '✍️ გთხოვ, ჩაწერო ტექსტი შენახვამდე.';
           return;
         }
         fb.className = 'feedback-box show ok';
-        fb.innerText = '✅ ჩანაწერი შენახულია (+20 ქულა)!';
-        addScore(20, 'ემოციურ-საკომუნიკაციო სივრცე', 'ჩანაწერი');
+        fb.textContent = '✅ ჩანაწერი შენახულია (+20 ქულა)!';
+        addScore(20, 'კომუნიკაცია', 'საკომუნიკაციო ჩანაწერი');
       });
 
       document.getElementById('btnSpeakComm').addEventListener('click', () => {
         speak(document.getElementById('commText').value);
       });
 
+      // Parent comment submission
+      document.getElementById('btnPcSpeakDraft').addEventListener('click', () => {
+        speak(document.getElementById('pcText').value || 'ჩაწერეთ მშობლის კომენტარი მოსასმენად.');
+      });
+
+      document.getElementById('parentCommentForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const parentName = document.getElementById('pcParentName').value.trim();
+        const studentName = document.getElementById('pcStudentName').value.trim();
+        const category = document.getElementById('pcCategory').value;
+        const text = document.getElementById('pcText').value.trim();
+        const fb = document.getElementById('pcFeedback');
+
+        if (!parentName) {
+          fb.className = 'feedback-box show warn';
+          fb.textContent = '⚠️ გთხოვთ მიუთითოთ მშობლის სახელი და გვარი.';
+          return;
+        }
+        if (!studentName) {
+          fb.className = 'feedback-box show warn';
+          fb.textContent = '⚠️ გთხოვთ მიუთითოთ მოსწავლის სახელი.';
+          return;
+        }
+        if (!text) {
+          fb.className = 'feedback-box show warn';
+          fb.textContent = '⚠️ გთხოვთ ჩაწეროთ კომენტარის ტექსტი.';
+          return;
+        }
+
+        db.parentComments.unshift({
+          id: 'pc-' + Date.now(),
+          parentName: parentName,
+          studentName: studentName,
+          category: category,
+          text: text,
+          createdAt: Date.now(),
+          seen: false,
+          teacherReply: ''
+        });
+
+        document.getElementById('pcText').value = '';
+        saveDb();
+        fb.className = 'feedback-box show ok';
+        fb.textContent = '✅ კომენტარი წარმატებით დაემატა (+15 ქულა)!';
+        speak('კომენტარი წარმატებით დაემატა.');
+        addScore(15, 'მშობლის კომენტარი', `${parentName} (${category})`);
+      });
+
+      // Teacher journal controls
       document.getElementById('btnSaveIspNote').addEventListener('click', () => {
-        state.ispNote = document.getElementById('ispNoteArea').value;
-        saveState();
+        const data = getActiveData();
+        data.ispNote = document.getElementById('ispNoteArea').value;
+        saveDb();
         const fb = document.getElementById('ispFb');
         fb.className = 'feedback-box show ok';
-        fb.innerText = '✅ რეკომენდაცია წარმატებით შეინახა.';
+        fb.textContent = '✅ რეკომენდაცია შენახულია.';
       });
 
       document.getElementById('btnResetAll').addEventListener('click', () => {
-        state = Object.assign({}, defaultState);
+        if (!getActiveUser()) return;
+        db.userData[db.currentUser] = createEmptyUserData();
+        activeSessionStart = Date.now();
         document.getElementById('ispNoteArea').value = '';
-        saveState();
+        saveDb();
         applyModes();
+        refreshAllUi();
       });
 
-      // Initialize
-      applyModes();
-      updateHud();
-      renderLogs();
+      // Live 1-second timer for 24-hour usage tracking
+      setInterval(() => {
+        if (!getActiveUser()) return;
+        const now = Date.now();
+        if (document.visibilityState === 'visible') {
+          if (activeSessionStart === null) {
+            activeSessionStart = lastTickTs;
+          }
+          flushLiveSession(now);
+        }
+        lastTickTs = now;
+        render24hChartAndStats();
+      }, 1000);
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+          flushLiveSession(Date.now());
+          activeSessionStart = null;
+        } else if (getActiveUser()) {
+          activeSessionStart = Date.now();
+        }
+      });
+
+      window.addEventListener('beforeunload', () => {
+        flushLiveSession(Date.now());
+      });
+
+      // Boot sequence
+      loadDb();
       renderReading();
       renderGrammar();
       renderGame();
-      document.getElementById('ispNoteArea').value = state.ispNote || '';
+
+      if (getActiveUser()) {
+        document.getElementById('authOverlay').classList.add('hidden');
+        document.body.classList.remove('auth-locked');
+        startLiveSession();
+        applyModes();
+        refreshAllUi();
+      } else {
+        document.getElementById('authOverlay').classList.remove('hidden');
+        document.body.classList.add('auth-locked');
+        setAuthMode('register');
+        applyModes();
+        refreshAllUi();
+      }
     })();
   </script>
 </body>
